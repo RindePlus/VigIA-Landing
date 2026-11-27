@@ -14,10 +14,10 @@
 
 import { buildWhatsAppUrl } from './social';
 import { HA_TOTAL, GRANO_T, CO2_DESTACADO, formateador, filasImpacto } from './impactoDatos';
-import imgEstres from '../assets/quehace/estres-maiz.webp';
-import imgSiembra from '../assets/quehace/siembra.webp';
-import imgAgua from '../assets/quehace/agua.webp';
-import imgBioinsumos from '../assets/quehace/bioinsumos-pulverizadora.webp';
+import imgEstres from '../assets/quehace/picos-maiz-sequia.webp';
+import imgSiembra from '../assets/quehace/ciclo-maiz-directa.webp';
+import imgAgua from '../assets/quehace/riego-pivote-michigan.webp';
+import imgBioinsumos from '../assets/quehace/bioinsumo-pulverizadora-soja.webp';
 
 // La marca no se traduce (ver TRADUCCION_EN.md, "Marca"). Misma grafía que
 // en español: "Vig iA" con espacio duro entre "Vig" e "iA".
@@ -87,14 +87,14 @@ export const QUE_HACE = {
       titulo: 'Spots stress stages and peaks',
       texto: 'Through the water deficit and the vapor pressure deficit (VPD).',
       imagen: imgEstres,
-      alt: 'Row of stressed corn, with dry yellow leaves among the green ones',
+      alt: 'No-till corn with leaves rolled up by drought',
     },
     {
       id: 'siembra',
       titulo: 'Across the whole crop cycle',
       texto: 'Reports how soil water evolves from before planting to the end of the season, so you can focus on the critical stages.',
       imagen: imgSiembra,
-      alt: 'Soybean seedlings no-tilled into sorghum residue',
+      alt: 'Corn seedlings no-tilled into crop residue',
     },
     {
       id: 'agua',
@@ -109,7 +109,7 @@ export const QUE_HACE = {
       // "Mitigador" → biostimulant: la acción es genérica (glosario).
       texto: 'By identifying the type and duration of the stress, it helps you choose the type of biostimulant to apply.',
       imagen: imgBioinsumos,
-      alt: 'Tractor with a sprayer applying over a crop',
+      alt: 'Self-propelled sprayer in a soybean field',
     },
   ],
 };
@@ -298,9 +298,14 @@ export const FOOTER = {
     prefijo: 'Photos:',
     sufijo: '(CC BY and CC BY-SA, via Wikimedia Commons)',
     fotos: [
-      { autor: 'Maggilautaro', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soja_en_Siembra_Directa_sobre_rastrojo_de_Sorgo_Gran%C3%ADfero.jpg' },
-      { autor: 'Pollinator', licencia: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soybean_1292.JPG' },
-      { autor: 'Richard Humphrey', licencia: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:Tractor_and_sprayer_working_near_Congham_-_geograph.org.uk_-_3419172.jpg' },
+      // Maíz en directa con las hojas enrolladas por la sequía (Kennebec, Dakota del Sur).
+      { autor: 'USDA NRCS South Dakota', licencia: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:2017_Kennebec,_SD_No_Till_Corn_-_39856821764.jpg' },
+      // Maíz en V3 en siembra directa (Arapuá, Minas Gerais).
+      { autor: 'Tiago Firmino Boaventura', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Milho_transg%C3%AAnico_(Bt)_em_est%C3%A1gio_de_desenvolvimento_V3,_no_Sistema_de_Plantio_direto_(SPD),_na_regi%C3%A3o_do_Alto_Parana%C3%ADba_no_munic%C3%ADpio_de_Arapu%C3%A1_MG_-_panoramio.jpg' },
+      // Pivote central sobre soja (Summerfield Township, Michigan).
+      { autor: 'Dwight Burdette', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soy_Bean_Field_with_Central_Pivot_Irrigation_Sprinkler_Summerfield_Township_Michigan.JPG' },
+      // Pulverizadora sobre soja. El autor pide este crédito exacto.
+      { autor: 'United Soybean Board / Soybean Checkoff', licencia: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:20160728-13_sprayer-b-roll-3840_(33187494068).jpg' },
     ],
   },
 };

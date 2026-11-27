@@ -1177,8 +1177,9 @@ h3 {
 .vg-tagline {
   /* Cierra la página (decisión 65): sobre el fondo de la página, entre los
      otros módulos (sobre la superficie) y el footer, con el mismo aire
-     arriba y abajo. */
-  padding-block: var(--space-900);
+     arriba y abajo. Más que una sección: la frase necesita aire para leerse
+     sola. */
+  padding-block: calc(var(--space-900) + var(--space-500));
 }
 
 .vg-tagline__text {
@@ -1910,7 +1911,7 @@ h3 {
 @media (max-width: 680px) {
   .vg-section { padding-block: var(--space-700); }
   .vg-section--compact { padding-block: var(--space-600); }
-  .vg-tagline { padding-block: var(--space-700); }
+  .vg-tagline { padding-block: var(--space-900); }
   .vg-hero {
     --hero-pt: calc(var(--space-800) + var(--space-500));
     padding-block: var(--hero-pt) var(--space-600);

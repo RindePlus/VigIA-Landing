@@ -10,10 +10,10 @@
 
 import { buildWhatsAppUrl } from './social';
 import { HA_TOTAL, GRANO_T, CO2_DESTACADO, formateador, filasImpacto } from './impactoDatos';
-import imgEstres from '../assets/quehace/estres-maiz.webp';
-import imgSiembra from '../assets/quehace/siembra.webp';
-import imgAgua from '../assets/quehace/agua.webp';
-import imgBioinsumos from '../assets/quehace/bioinsumos-pulverizadora.webp';
+import imgEstres from '../assets/quehace/picos-maiz-sequia.webp';
+import imgSiembra from '../assets/quehace/ciclo-maiz-directa.webp';
+import imgAgua from '../assets/quehace/riego-pivote-michigan.webp';
+import imgBioinsumos from '../assets/quehace/bioinsumo-pulverizadora-soja.webp';
 
 // Grafía de la marca: "Vig iA", con espacio, como en el logo; completa,
 // "Vig iA Bioestrés". Entre "Vig" e "iA" va un espacio duro (\u00A0) para
@@ -88,9 +88,9 @@ export const QUE_HACE = {
   bajada:
     'Sigue cada ambiente desde antes de la siembra hasta el final del ciclo, definiendo la ventana óptima de mitigación.',
   // Cuatro tarjetas con foto. La de los picos de estrés va primera: es lo
-  // principal. Fotos reales de campo (decisión 49), con sus créditos al pie
-  // (FOOTER.creditosFotos). PENDIENTE: los encargados pidieron cambiar las
-  // cuatro fotos; si cambian, se actualizan los créditos.
+  // principal. Fotos reales de campo (decisión 49), elegidas en la revisión
+  // de los encargados (decisión 65), con sus créditos al pie
+  // (FOOTER.creditosFotos).
   puntos: [
     {
       // Estrés hídrico (déficit hídrico) y térmico (DPV), por etapa.
@@ -98,7 +98,7 @@ export const QUE_HACE = {
       titulo: 'Detecta etapas y picos de estrés',
       texto: 'A través del déficit hídrico y el déficit de presión de vapor.',
       imagen: imgEstres,
-      alt: 'Surco de maíz con estrés, con hojas secas y amarillas entre las verdes',
+      alt: 'Maíz en siembra directa con las hojas enrolladas por la sequía',
     },
     {
       // Ventana de siembra −60 / +150 y las etapas críticas.
@@ -106,7 +106,7 @@ export const QUE_HACE = {
       titulo: 'En todo el ciclo de cultivo',
       texto: 'Informa la evolución del agua en el suelo desde antes de sembrar hasta el final del ciclo, permitiendo centrarse en las etapas críticas.',
       imagen: imgSiembra,
-      alt: 'Soja recién nacida en siembra directa sobre rastrojo de sorgo',
+      alt: 'Maíz recién nacido en siembra directa sobre rastrojo',
     },
     {
       // Balance por ambiente y la acción "regá" del hídrico y el combinado.
@@ -122,7 +122,7 @@ export const QUE_HACE = {
       titulo: 'Un bioinsumo para cada estrés',
       texto: 'Al identificar el tipo y la duración del estrés, permite definir el tipo de mitigador a aplicar.',
       imagen: imgBioinsumos,
-      alt: 'Tractor con pulverizadora aplicando sobre un cultivo',
+      alt: 'Pulverizadora autopropulsada en un lote de soja',
     },
   ],
 };
@@ -347,9 +347,14 @@ export const FOOTER = {
     prefijo: 'Fotos:',
     sufijo: '(CC BY y CC BY-SA, vía Wikimedia Commons)',
     fotos: [
-      { autor: 'Maggilautaro', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soja_en_Siembra_Directa_sobre_rastrojo_de_Sorgo_Gran%C3%ADfero.jpg' },
-      { autor: 'Pollinator', licencia: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soybean_1292.JPG' },
-      { autor: 'Richard Humphrey', licencia: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:Tractor_and_sprayer_working_near_Congham_-_geograph.org.uk_-_3419172.jpg' },
+      // Maíz en directa con las hojas enrolladas por la sequía (Kennebec, Dakota del Sur).
+      { autor: 'USDA NRCS South Dakota', licencia: 'CC BY-SA 2.0', href: 'https://commons.wikimedia.org/wiki/File:2017_Kennebec,_SD_No_Till_Corn_-_39856821764.jpg' },
+      // Maíz en V3 en siembra directa (Arapuá, Minas Gerais).
+      { autor: 'Tiago Firmino Boaventura', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Milho_transg%C3%AAnico_(Bt)_em_est%C3%A1gio_de_desenvolvimento_V3,_no_Sistema_de_Plantio_direto_(SPD),_na_regi%C3%A3o_do_Alto_Parana%C3%ADba_no_munic%C3%ADpio_de_Arapu%C3%A1_MG_-_panoramio.jpg' },
+      // Pivote central sobre soja (Summerfield Township, Michigan).
+      { autor: 'Dwight Burdette', licencia: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Soy_Bean_Field_with_Central_Pivot_Irrigation_Sprinkler_Summerfield_Township_Michigan.JPG' },
+      // Pulverizadora sobre soja. El autor pide este crédito exacto.
+      { autor: 'United Soybean Board / Soybean Checkoff', licencia: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:20160728-13_sprayer-b-roll-3840_(33187494068).jpg' },
     ],
   },
 };

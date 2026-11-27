@@ -11,7 +11,8 @@
 //   para entrar de costado en el primer punto de los pasos. Ese último tramo
 //   no sigue al scroll: cuando la punta pasa el final del bloque marcado con
 //   `data-vg-salto` (los canales de "Te avisa a tiempo", más o menos a mitad
-//   de pantalla), el hilo termina solo hasta el punto. Cuando llega,
+//   de pantalla) o cuando el primer paso ya está a la vista, el hilo termina
+//   solo hasta el punto. Cuando llega,
 //   la línea de tiempo de los pasos (`[data-vg-pasos]`) toma la clase
 //   `is-conectado` y se completa sola, con su propio trazo (sections.css,
 //   .vg-pasos): se lee como otra línea, no como la continuación del hilo.
@@ -294,7 +295,11 @@
 
       // Pasado el salto, el hilo va solo hasta el primer paso; si se vuelve a
       // subir, se recoge hasta donde marca el scroll.
-      const solo = target >= geo.ySalto;
+      // También en cuanto el primer paso ya está a la vista (85 % de la
+      // pantalla): con la sección entera en pantalla, el hilo no puede
+      // seguir esperando a que la punta llegue al salto.
+      const pasoALaVista = jr.top + geo.yEnd <= window.innerHeight * 0.85;
+      const solo = target >= geo.ySalto || pasoALaVista;
       const meta = solo ? geo.length : dibujado;
       if (mostrado === null || reduceMotion) {
         // Primera vez (la página puede abrir ya abajo): sin animar.
