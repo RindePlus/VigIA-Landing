@@ -19,18 +19,20 @@ import imgSiembra from '../assets/quehace/siembra.webp';
 import imgAgua from '../assets/quehace/agua.webp';
 import imgBioinsumos from '../assets/quehace/bioinsumos-pulverizadora.webp';
 
-// La marca no se traduce (ver TRADUCCION_EN.md, "Marca").
-export const MARCA = 'VigIA BioEstrés';
+// La marca no se traduce (ver TRADUCCION_EN.md, "Marca"). Misma grafía que
+// en español: "Vig iA" con espacio duro entre "Vig" e "iA".
+export const VIGIA = 'Vig\u00A0iA';
+export const MARCA = `${VIGIA} Bioestrés`;
 
 // El equipo atiende en español: la nota lo aclara debajo del botón del
 // cierre y en el botón flotante (decisión del usuario, TRADUCCION_EN.md).
 export const CTA = {
-  texto: 'Contact us to get started with VigIA',
+  texto: `Contact us to get started with ${VIGIA}`,
   mensajeWhatsApp: `Hi, I'd like to get started with ${MARCA}`,
   nota: 'We are based in Argentina and our team replies in Spanish.',
 };
 
-export const WHATSAPP_URL = buildWhatsAppUrl("Hi, I'd like more information about VigIA");
+export const WHATSAPP_URL = buildWhatsAppUrl(`Hi, I'd like more information about ${VIGIA}`);
 
 export const SEO = {
   titulo: `${MARCA} · Water and heat stress alerts`,
@@ -41,25 +43,34 @@ export const SEO = {
 // 1. Hero
 export const HERO = {
   // "Pérdida" se concreta como yield loss: "loss" solo queda vago en inglés.
-  titulo: 'Catch crop stress before it turns into yield loss',
-  bajada: `${MARCA} tracks every management zone from before planting and alerts you on WhatsApp days before water and heat stress shows up in the field. For growers and agronomists who make data-driven decisions.`,
+  titulo: 'Catch stress in your crops before it turns into yield loss',
+  subtitulo: 'Data-driven decisions.',
+  // "Cultivos extensivos" → row crops; "prediciendo el clima futuro" → the
+  // weather forecast.
+  bajada: `With ${MARCA}, you track every management zone from before planting and throughout the season of your row crops. Using current data and the weather forecast, it sends alerts before water and heat stress shows up in the field. Acting at those moments, you avoid losses in yield and quality.`,
 };
 
 // 2. El problema
 export const PROBLEMA = {
   titulo: 'By the time the crop shows stress, the yield is already lost',
-  bajada: "When you see it in the field, you're reacting too late and the damage is done.",
+  bajada: 'If you can see it in the field, the damage is already done.',
   razones: [
-    {
-      id: 'sintoma',
-      titulo: 'Symptoms show up too late for biostimulants',
-      // "La hoja se enrolla": leaf rolling es el síntoma que se usa en inglés.
-      texto: 'Once leaves start rolling, yield is already compromised and a biostimulant does little to protect it.',
-    },
     {
       id: 'pronostico',
       titulo: "A regional forecast doesn't know your field",
       texto: "It can't tell how much water is left in your soil or what stage your crop is at.",
+    },
+    {
+      id: 'preventivo',
+      titulo: 'Be preventive to be effective',
+      texto: 'Protecting your crop with biostimulants gets it ready to get through periods of adverse conditions.',
+    },
+    {
+      // "Estado fenológico" → growth stage (glosario: fenología → crop
+      // development / crop stage).
+      id: 'umbral',
+      titulo: 'You decide how much stress your crop can take',
+      texto: 'Set the threshold to match what the crop needs at each growth stage.',
     },
   ],
 };
@@ -67,49 +78,51 @@ export const PROBLEMA = {
 // 3. Lo que hace VigIA
 export const QUE_HACE = {
   // "Campaña" → season (growing season); "campaign" no se usa en el agro.
-  titulo: `${MARCA} watches for stress all season long`,
+  titulo: `${MARCA} watches your crop all season long`,
   bajada:
-    'It tracks every management zone from before planting to the end of the season, and tells you when to save water and when to apply a biostimulant.',
+    'It tracks every management zone from before planting to the end of the season, pinpointing the best window to mitigate stress.',
   puntos: [
     {
       id: 'picos',
-      titulo: 'Spots stress peaks',
-      // "Aire que seca a la planta": la demanda del aire, como en el glosario.
-      texto: 'A water shortage, dry air pulling water from the plant, or both at once. Alerts per management zone, with lead time.',
+      titulo: 'Spots stress stages and peaks',
+      texto: 'Through the water deficit and the vapor pressure deficit (VPD).',
       imagen: imgEstres,
       alt: 'Row of stressed corn, with dry yellow leaves among the green ones',
     },
     {
       id: 'siembra',
-      titulo: 'From pre-planting',
-      texto: 'Tracks soil water from before planting and alerts you 14 days ahead of the critical stage.',
+      titulo: 'Across the whole crop cycle',
+      texto: 'Reports how soil water evolves from before planting to the end of the season, so you can focus on the critical stages.',
       imagen: imgSiembra,
       alt: 'Soybean seedlings no-tilled into sorghum residue',
     },
     {
       id: 'agua',
-      titulo: 'Smarter water use',
-      texto: 'Know how much plant-available water each management zone has. When a shortage is coming, irrigate right when it is needed.',
+      titulo: 'Easier irrigation decisions',
+      texto: 'See the water balance in real time and make supplemental irrigation more efficient.',
       imagen: imgAgua,
       alt: 'Center pivot irrigation system over a soybean field',
     },
     {
       id: 'bioinsumo',
-      titulo: 'Built for biostimulants',
-      // "Bioinsumo hídrico / antiestrés térmico" → drought-stress / heat-stress
-      // biostimulant (glosario).
-      texto: 'Every alert comes with its biostimulant: drought-stress, heat-stress, or preventive ahead of the critical stage.',
+      titulo: 'A biostimulant for every stress',
+      // "Mitigador" → biostimulant: la acción es genérica (glosario).
+      texto: 'By identifying the type and duration of the stress, it helps you choose the type of biostimulant to apply.',
       imagen: imgBioinsumos,
       alt: 'Tractor with a sprayer applying over a crop',
     },
   ],
-  // Otros módulos, debajo de las tarjetas (decisión 46).
-  modulos: [
+};
+
+// Otros módulos, al final de la página (después de las preguntas).
+export const MODULOS = {
+  titulo: `More from ${MARCA}`,
+  items: [
     {
       id: 'servicio',
       // "Cultivos de servicio" → cover crops; "secado" → termination.
       pregunta: 'Growing cover crops?',
-      texto: 'VigIA also tracks their water use against fallow and tells you when to terminate them.',
+      texto: `${VIGIA} also tracks their water use against fallow and tells you when to terminate them.`,
       enlace: { texto: 'Learn about cover crops', href: null },
     },
     {
@@ -124,19 +137,18 @@ export const QUE_HACE = {
 // 4. La solución
 export const COMO_FUNCIONA = {
   titulo: 'Alerts in time to act',
-  bajada:
-    'VigIA tracks every management zone, every day. When stress is coming, it alerts you with enough lead time to apply a biostimulant or irrigate.',
+  bajada: `${VIGIA} tracks every management zone, every day. When it predicts stress, it alerts you with enough lead time to step in: apply a biostimulant or irrigate.`,
   canales: [
     {
       id: 'whatsapp',
       titulo: 'On WhatsApp',
-      texto: 'The alert reaches your phone with a suggested action, no need to log in anywhere.',
+      texto: 'The alert is instant: it reaches your phone with a suggested action.',
     },
     {
       id: 'plataforma',
       titulo: 'On the platform',
       // DPV → VPD (vapor pressure deficit), la sigla que usa el inglés.
-      texto: 'The field dashboard, with the water balance and VPD behind every alert.',
+      texto: 'Each alert is explained by the water balance, VPD and crop stage.',
     },
   ],
   tituloPasos: 'How it works',
@@ -158,7 +170,7 @@ export const COMO_FUNCIONA = {
 
 // 5. Frase destacada. Misma lógica de colores: *verde* (a tiempo), _rojo_
 // (tarde).
-export const FRASE = ['Get the biostimulant on', '*before* stress hits,', 'not _after the damage is done._'];
+export const FRASE = ['Protect your crop.', 'When the biostimulant gets there *before* stress,', 'your crop thanks you.'];
 
 // 6. Impacto. Mismos números que en español (impactoDatos.js), con formato
 // en inglés (20,000).
@@ -179,12 +191,12 @@ export const IMPACTO = {
       // de algún lado.
       // "Lotes que no siguieron a VigIA" en vez de "check plots": se dice
       // lo que significa, igual que en español.
-      texto: "of grain yield protected vs. fields that didn't follow VigIA",
+      texto: `of grain yield protected vs. fields that didn't follow ${VIGIA}`,
       tabla: {
         titulo: 'Yield protected by crop',
         columnas: ['Crop', 'Hectares', 'Extra kg/ha', 'Total'],
         filas: FILAS.grano,
-        nota: "Yield difference between fields that applied biostimulants following VigIA alerts and fields that didn't follow its alerts or recommendations.",
+        nota: `Yield difference between fields that applied biostimulants following ${VIGIA} alerts and fields that didn't follow its alerts or recommendations.`,
       },
     },
     {
@@ -225,24 +237,23 @@ export const PREGUNTAS = {
   items: [
     {
       pregunta: 'Do I need sensors or weather stations in the field?',
-      respuesta:
-        'No. VigIA pulls weather data for the coordinates of each field. If you measure rainfall or soil water, you can log it and the calculation adjusts.',
+      respuesta: `No. ${VIGIA} pulls weather data for the coordinates of each field. If you measure rainfall or soil water, you can log it and the calculation adjusts.`,
     },
     {
       pregunta: 'What do I need to enter?',
       respuesta:
-        'At the start, your fields, management zones and soil are set up. After that, you just log rainfall and irrigation as they happen.',
+        'At the start, your fields, management zones and soil are set up. After that, you just log rainfall and irrigation data as they happen.',
     },
     {
       pregunta: 'Which crops does it cover?',
       // Grupo de madurez → maturity group; centeno/cebada/vicia → cereal
       // rye, barley y vetch.
       respuesta:
-        'The main season crops (soybean development is adjusted for latitude and maturity group) and cover crops: cereal rye, barley and vetch.',
+        'Soybean (with crop development adjusted for latitude and maturity group) and cover crops: cereal rye, barley and vetch.',
     },
     {
       pregunta: 'How do I get the alerts?',
-      respuesta: 'On the platform, in each field dashboard, and on WhatsApp, without having to log in.',
+      respuesta: 'On the platform (in each field dashboard) and on WhatsApp, with no need to log in to the system.',
     },
     {
       // Secano → rainfed (más internacional que el "dryland" de EE. UU.).
@@ -339,7 +350,7 @@ export const UI = {
     conVigia: {
       titulo: 'Soil water · Field 12',
       descripcion:
-        'Plant-available water drops day by day. The forecast shows it will cross the crop threshold in 14 days, and VigIA sends the alert ahead of time.',
+        `Plant-available water drops day by day. The forecast shows it will cross the crop threshold in 14 days, and ${VIGIA} sends the alert ahead of time.`,
       pronostico: 'Forecast',
       umbral: 'Crop threshold',
       aguaUtil: 'Available water',
@@ -349,7 +360,7 @@ export const UI = {
       alerta: 'Water stress in 14 days',
     },
     sinVigia: {
-      titulo: 'Soil water · without VigIA',
+      titulo: `Soil water · without ${VIGIA}`,
       descripcion:
         'With no forecast or alerts, plant-available water crosses the crop threshold unnoticed. The stress is spotted in the field six days later.',
       umbral: 'Crop threshold',
@@ -361,7 +372,7 @@ export const UI = {
     },
   },
   chat: {
-    label: 'Example of a VigIA alert on WhatsApp',
+    label: `Example of a ${VIGIA} alert on WhatsApp`,
     estado: 'Alerts for your fields',
     escribiendo: 'typing…',
     hoy: 'Today',

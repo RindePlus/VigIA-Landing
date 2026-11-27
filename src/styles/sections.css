@@ -133,7 +133,8 @@ h3 {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: var(--space-700);
-  /* El gráfico termina a la altura del botón de la columna de texto. */
+  /* El gráfico termina a la altura del botón de la columna de texto (en
+     pantallas horizontales, centrado en alto: bloque .vg-pantalla). */
   align-items: end;
 }
 
@@ -153,13 +154,28 @@ h3 {
   }
 }
 
+/* Primera línea de la bajada con estilo de subtítulo ("Decisiones con
+   datos."): más grande y en la tinta del título; la bajada sigue en gris. */
+.vg-hero__lema {
+  max-width: 680px;
+  margin-top: var(--space-300);
+  color: var(--gh-fg);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
 .vg-hero__subtitle {
   max-width: 680px;
   margin-block: var(--space-300) var(--space-400);
   color: var(--gh-fg-muted);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
+  text-wrap: pretty;
 }
+
+.vg-hero__lema + .vg-hero__subtitle { margin-top: var(--space-100); }
 
 /* CTA del hero: debajo de la bajada, alineado a la izquierda con el texto.
    Centrado respecto al párrafo se veía corrido: los renglones no llegan al
@@ -534,16 +550,21 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Pasos como línea de tiempo, sin números: un punto verde por paso, unido
-   al siguiente por una línea sólida del mismo verde. En celular, vertical:
-   el punto a la izquierda de cada título y la línea bajando. Desde tablet,
-   en fila, con el punto centrado sobre el título (ver más abajo). */
+/* Pasos como línea de tiempo propia, sin números. El hilo del recorrido
+   (verde campo, 3 px) llega al primer punto y ahí empieza otra línea, para
+   que se lea como una línea de tiempo distinta y no como la continuación
+   del hilo: más fina, en la tinta de la marca (--vg-forest) y sobre un riel
+   gris que se ve desde el principio. Los puntos son anillos que se rellenan
+   cuando la línea llega. En celular, vertical: el punto a la izquierda de
+   cada título y la línea bajando. Desde tablet, en fila, con el punto
+   centrado sobre el título (ver más abajo). */
 .vg-pasos {
   --punto: var(--space-200);
   --hueco: var(--space-300);
-  --grosor: 3px;
+  --grosor: 2px;
+  --tinta-linea: var(--vg-forest);
   /* Tiempos del despliegue, pausados para que se siga paso a paso: cada
-     punto aparece en --t-punto y la línea hasta el siguiente se dibuja en
+     punto se rellena en --t-punto y la línea hasta el siguiente se dibuja en
      --t-linea. El paso i arranca en i × (punto + línea); los tres tardan
      unos 3,2 s. */
   --t-punto: calc(var(--dur-base) * 1.25);
@@ -551,6 +572,7 @@ h3 {
   display: grid;
   gap: var(--hueco);
   list-style: none;
+  isolation: isolate;
 }
 
 .vg-paso {
@@ -559,19 +581,22 @@ h3 {
   padding-left: calc(var(--punto) + var(--space-200));
 }
 
-.vg-paso::before {
-  content: '';
+/* Anillo con relleno: el relleno es lo que se anima. */
+.vg-paso__punto {
   position: absolute;
   top: calc((var(--leading-xl) - var(--punto)) / 2);
   left: 0;
+  box-sizing: border-box;
   width: var(--punto);
   height: var(--punto);
+  border: var(--grosor) solid var(--tinta-linea);
   border-radius: 50%;
-  background: var(--vg-icon-green);
+  background: var(--tinta-linea);
 }
 
-/* Del centro de un punto al del siguiente (abajo), sólida y del color de
-   los puntos; pasa por detrás de ellos. */
+/* Riel (::before) y línea (::after), del centro de un punto al del
+   siguiente (abajo); pasan por detrás de los puntos. */
+.vg-paso:not(:last-child)::before,
 .vg-paso:not(:last-child)::after {
   content: '';
   position: absolute;
@@ -580,44 +605,45 @@ h3 {
   bottom: calc(var(--leading-xl) / -2 - var(--hueco));
   left: calc((var(--punto) - var(--grosor)) / 2);
   width: var(--grosor);
-  background: var(--vg-icon-green);
+}
+
+.vg-paso:not(:last-child)::before {
+  z-index: -2;
+  background: var(--gh-border);
+}
+
+.vg-paso:not(:last-child)::after {
+  background: var(--tinta-linea);
   transform-origin: center top;
 }
 
-.vg-pasos { isolation: isolate; }
-
-/* Despliegue en cadena: aparece el punto 1 (con su título y su texto), la
-   línea se dibuja hasta el punto 2, aparece el 2 con lo suyo, y así. La
-   lista usa el observer de data-reveal (BaseLayout) sólo como disparador:
-   ella no se desvanece; la animan sus partes. Sin JS o con movimiento
-   reducido no hay .vg-reveal-on y todo se ve fijo. */
-.vg-reveal-on .vg-pasos[data-reveal] {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.vg-reveal-on .vg-pasos[data-reveal] .vg-paso::before {
-  transition: scale var(--t-punto) var(--ease-fluid);
+/* Despliegue en cadena cuando el hilo llega al primer punto: se rellena el
+   punto 1 (y aparecen su título y su texto), la línea se dibuja hasta el
+   punto 2, se rellena el 2, y así. JourneyThread pone .is-esperando al
+   arrancar y .is-conectado cuando el hilo llega; queda completa aunque se
+   vuelva a subir. Sin JS o con movimiento reducido no hay .vg-reveal-on
+   ni .is-esperando, y todo se ve fijo. */
+.vg-reveal-on .vg-pasos.is-esperando .vg-paso__punto {
+  transition: background-color var(--t-punto) var(--ease-fluid);
   transition-delay: var(--inicio);
 }
 
-.vg-reveal-on .vg-pasos[data-reveal] .vg-paso::after {
+.vg-reveal-on .vg-pasos.is-esperando .vg-paso::after {
   transition: scale var(--t-linea) var(--ease-fluid);
   transition-delay: calc(var(--inicio) + var(--t-punto));
 }
 
-.vg-reveal-on .vg-pasos[data-reveal] .vg-paso > * {
+.vg-reveal-on .vg-pasos.is-esperando .vg-paso > p {
   transition:
     opacity var(--dur-reveal) var(--ease-fluid),
     translate var(--dur-reveal) var(--ease-fluid);
   transition-delay: var(--inicio);
 }
 
-.vg-reveal-on .vg-pasos[data-reveal]:not(.is-revealed) .vg-paso::before { scale: 0; }
-.vg-reveal-on .vg-pasos[data-reveal]:not(.is-revealed) .vg-paso::after { scale: 1 0; }
+.vg-reveal-on .vg-pasos.is-esperando:not(.is-conectado) .vg-paso__punto { background-color: var(--gh-canvas); }
+.vg-reveal-on .vg-pasos.is-esperando:not(.is-conectado) .vg-paso::after { scale: 1 0; }
 
-.vg-reveal-on .vg-pasos[data-reveal]:not(.is-revealed) .vg-paso > * {
+.vg-reveal-on .vg-pasos.is-esperando:not(.is-conectado) .vg-paso > p {
   opacity: 0;
   translate: 0 var(--space-100);
 }
@@ -655,12 +681,13 @@ h3 {
   /* El subtítulo, centrado como los pasos de abajo. */
   .vg-detalle__label { text-align: center; }
 
-  .vg-paso::before {
+  .vg-paso__punto {
     top: 0;
     left: calc(50% - var(--punto) / 2);
   }
 
   /* 50 % del paso más el hueco: llega al centro del paso siguiente. */
+  .vg-paso:not(:last-child)::before,
   .vg-paso:not(:last-child)::after {
     top: calc((var(--punto) - var(--grosor)) / 2);
     right: calc(-50% - var(--hueco));
@@ -668,10 +695,11 @@ h3 {
     left: 50%;
     width: auto;
     height: var(--grosor);
-    transform-origin: left center;
   }
 
-  .vg-reveal-on .vg-pasos[data-reveal]:not(.is-revealed) .vg-paso::after { scale: 0 1; }
+  .vg-paso:not(:last-child)::after { transform-origin: left center; }
+
+  .vg-reveal-on .vg-pasos.is-esperando:not(.is-conectado) .vg-paso::after { scale: 0 1; }
 }
 
 @media (max-width: 960px) {
@@ -736,12 +764,12 @@ h3 {
   background: var(--vg-wa-bar-fg);
 }
 
-/* Foto de perfil: el favicon (placa blanca con la "V" y el "iA"),
-   recortado en círculo como en WhatsApp. */
+/* Foto de perfil: el logo "Vig iA" centrado en la placa clara, recortada
+   en círculo como en WhatsApp. */
 .vg-phone__avatar img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 86%;
+  height: auto;
 }
 
 .vg-phone__contact {
@@ -948,13 +976,18 @@ h3 {
 }
 
 
-/* Otros módulos debajo de las tarjetas de Lo que hace VigIA: mismo ancho
-   que las tarjetas, en dos columnas, cada una con su enlace alineado
-   abajo. */
+/* Otros módulos, al final de la página (después de las preguntas, sobre su
+   misma superficie): mismo ancho que las tarjetas de Lo que hace, en dos
+   columnas, cada una con su enlace alineado abajo. Una línea fina arriba
+   los separa de las preguntas. */
+.vg-otros { padding-top: 0; }
+
 .vg-modulos {
   display: grid;
   max-width: var(--ancho-tarjetas);
-  margin: var(--space-700) auto 0;
+  margin-inline: auto;
+  padding-top: var(--space-600);
+  border-top: 1px solid var(--gh-border);
   grid-template-columns: 1fr 1fr;
   gap: var(--space-300) var(--space-700);
   list-style: none;
@@ -1142,9 +1175,10 @@ h3 {
 
 /* ---------- 4. Frase destacada (TaglineReveal) ---------- */
 .vg-tagline {
-  /* Abajo, el doble: el mismo aire que la separa de la sección de arriba
-     (el padding de esa sección más el propio). */
-  padding-block: var(--space-900) calc(var(--space-900) * 2);
+  /* Cierra la página (decisión 65): sobre el fondo de la página, entre los
+     otros módulos (sobre la superficie) y el footer, con el mismo aire
+     arriba y abajo. */
+  padding-block: var(--space-900);
 }
 
 .vg-tagline__text {
@@ -1174,10 +1208,10 @@ h3 {
 .vg-tagline__word { color: var(--vg-forest); }
 .vg-tagline__word--ok { color: var(--vg-campo); }
 
-/* Cuando el hilo llega a la frase (JourneyThread pone .is-llegada), un
-   trazo verde recorre "antes" de izquierda a derecha, como el impulso del
-   hilo que sigue bajo la palabra, y se va por la derecha. Lento, para que
-   se vea. Sin JS o con movimiento reducido no hay trazo. */
+/* Cuando la frase entra en pantalla (TaglineReveal pone .is-llegada), un
+   trazo verde recorre "antes" de izquierda a derecha y se va por la
+   derecha. Lento, para que se vea. Sin JS o con movimiento reducido no hay
+   trazo. */
 .vg-tagline__word--ok {
   position: relative;
   display: inline-block;
@@ -1240,7 +1274,10 @@ h3 {
   color: var(--gh-fg);
 }
 
-#preguntas {
+/* Los otros módulos (#modulos) van sobre la misma superficie: cierran el
+   bloque de preguntas antes del footer. */
+#preguntas,
+#modulos {
   background: var(--gh-surface);
 }
 
@@ -1873,9 +1910,7 @@ h3 {
 @media (max-width: 680px) {
   .vg-section { padding-block: var(--space-700); }
   .vg-section--compact { padding-block: var(--space-600); }
-  /* La frase sigue con el mismo aire arriba y abajo: abajo, el padding de
-     la sección de arriba (más chico acá) más el propio. */
-  .vg-tagline { padding-bottom: calc(var(--space-900) + var(--space-700)); }
+  .vg-tagline { padding-block: var(--space-700); }
   .vg-hero {
     --hero-pt: calc(var(--space-800) + var(--space-500));
     padding-block: var(--hero-pt) var(--space-600);
@@ -2295,16 +2330,6 @@ h3 {
 
 .vg-thread__node.is-reached circle { fill: var(--c); }
 
-/* Punto final del hilo, sobre la frase destacada. */
-.vg-thread__end-dot {
-  fill: var(--gh-canvas);
-  stroke: var(--vg-thread-ok);
-  stroke-width: 2;
-  transition: fill var(--dur-base) var(--ease-fluid);
-}
-
-.vg-thread__end.is-reached .vg-thread__end-dot { fill: var(--vg-thread-ok); }
-
 /* En celular el margen general es angosto: el recorrido suma lugar a la
    izquierda para el hilo. (Entre 680 y 1260 px el margen general ya lo da.) */
 @media (max-width: 680px) {
@@ -2352,9 +2377,16 @@ h3 {
 
   .vg-hero > .vg-trusted { margin-top: calc(var(--panel-pad-bottom) + var(--space-300)); }
 
-  /* En las secciones de dos columnas, el título arranca a la altura del
-     borde de arriba del gráfico o del video. */
-  .vg-hero__grid,
+  /* Hero: la columna de texto, más ancha que el gráfico, para que el título
+     (largo desde la decisión 65) entre en tres renglones; el gráfico queda
+     centrado en alto respecto del texto. */
+  .vg-hero__grid {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+
+  /* En las otras secciones de dos columnas, el título arranca a la altura
+     del borde de arriba del gráfico o del video. */
   .vg-problema,
   .vg-avisos {
     align-items: start;
@@ -2363,6 +2395,7 @@ h3 {
   .vg-avisos > .vg-media { top: 0; }
 
   .vg-hero__title {
+    max-width: none;
     font-size: var(--fit-hero);
     line-height: 1.04;
   }
@@ -2372,6 +2405,9 @@ h3 {
     line-height: 1.55;
     margin-block: var(--space-200) var(--fit-gap);
   }
+
+  .vg-hero__lema { margin-top: var(--fit-gap); }
+  .vg-hero__lema + .vg-hero__subtitle { margin-top: var(--space-100); }
 
   /* Medios: el ancho sale del alto disponible, así el gráfico y el celular
      nunca son más altos que la pantalla. En el hero se descuentan el header

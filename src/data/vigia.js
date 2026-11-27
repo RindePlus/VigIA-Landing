@@ -15,19 +15,24 @@ import imgSiembra from '../assets/quehace/siembra.webp';
 import imgAgua from '../assets/quehace/agua.webp';
 import imgBioinsumos from '../assets/quehace/bioinsumos-pulverizadora.webp';
 
-// Grafía del logo. Si cambia la marca, se cambia acá.
-export const MARCA = 'VigIA BioEstrés';
+// Grafía de la marca: "Vig iA", con espacio, como en el logo; completa,
+// "Vig iA Bioestrés". Entre "Vig" e "iA" va un espacio duro (\u00A0) para
+// que el nombre no se parta en dos renglones. Si cambia la marca, se cambia
+// acá (y en vigia.en.js y vigia.pt.js). `VIGIA` es la forma corta, para
+// cuando la marca ya se nombró.
+export const VIGIA = 'Vig\u00A0iA';
+export const MARCA = `${VIGIA} Bioestrés`;
 
 // CTA único de la página: mismo texto en el hero y en el cierre.
 // `nota`: aclaración debajo del botón del cierre (vacía en español).
 export const CTA = {
-  texto: 'Contactanos para empezar a usar VigIA',
+  texto: `Contactanos para empezar a usar ${VIGIA}`,
   mensajeWhatsApp: `Hola, quiero empezar a usar ${MARCA}`,
   nota: '',
 };
 
 // WhatsApp general (header, footer y botón flotante).
-export const WHATSAPP_URL = buildWhatsAppUrl('Hola, quiero más información sobre VigIA');
+export const WHATSAPP_URL = buildWhatsAppUrl(`Hola, quiero más información sobre ${VIGIA}`);
 
 // Título de la home: la marca y la propuesta, que es lo que se busca
 // (con sólo la marca, el título no tenía ninguna palabra de búsqueda).
@@ -38,28 +43,36 @@ export const SEO = {
 };
 
 // 1. Hero
+// Copy de las notas de los encargados (2026-11, "Notas Vig iA").
 export const HERO = {
-  titulo: 'Detectá el estrés antes de que se convierta en pérdida',
-  // Lleva los tres diferenciales que antes iban como palabras clave: desde
-  // antes de la siembra, por ambiente y por WhatsApp (decisión 47).
-  // "Hídrico y térmico" vino de la etiqueta del hero, que se quitó (decisión 50).
-  bajada: `${MARCA} sigue cada ambiente desde antes de la siembra y te avisa por WhatsApp días antes de que el estrés hídrico y térmico se vea a campo. Para productores y asesores que deciden con datos.`,
+  titulo: 'Detectá el estrés en tus cultivos antes de que se convierta en pérdida de rendimiento',
+  // Primera línea de la bajada, con estilo de subtítulo (más grande y
+  // oscura que el resto de la bajada).
+  subtitulo: 'Decisiones con datos.',
+  bajada: `Con ${MARCA} realizás un seguimiento de cada ambiente, desde antes de la siembra y durante todo el ciclo de los cultivos extensivos. Con datos actuales y prediciendo el clima futuro, emite alertas antes de que el estrés hídrico y térmico se vea en el campo. Interviniendo en esos momentos, evitás pérdida de rendimiento y calidad.`,
 };
 
-// 2. El problema
+// 2. El problema. Tres razones: el pronóstico regional, ser preventivo y
+// el umbral que decide el usuario (umbral de agua por ambiente y por etapa,
+// MODULO_VIGIA §10.2, "Ajustes por ambiente").
 export const PROBLEMA = {
   titulo: 'El cultivo muestra el estrés cuando ya perdiste rinde',
-  bajada: 'Para cuando lo ves a campo, reaccionás tarde y el daño ya está hecho.',
+  bajada: 'Si lo ves en el campo, el daño ya está hecho.',
   razones: [
-    {
-      id: 'sintoma',
-      titulo: 'El síntoma llega tarde para el bioinsumo',
-      texto: 'Cuando la hoja se enrolla, el rinde ya está comprometido y aplicar el bioinsumo protege poco.',
-    },
     {
       id: 'pronostico',
       titulo: 'El pronóstico regional no conoce tu lote',
       texto: 'No sabe cuánta agua le queda a tu suelo ni en qué etapa está tu cultivo.',
+    },
+    {
+      id: 'preventivo',
+      titulo: 'Ser preventivo para ser efectivo',
+      texto: 'Proteger al cultivo con bioinsumos es prepararlo para atravesar períodos de condiciones adversas.',
+    },
+    {
+      id: 'umbral',
+      titulo: 'Vos decidís cuál es el umbral de estrés que puede soportar tu cultivo',
+      texto: 'Podés programarlo en función del requerimiento de cada estado fenológico.',
     },
   ],
 };
@@ -69,57 +82,63 @@ export const PROBLEMA = {
 // (alertEngine.ts, MODULO_VIGIA §10.2): qué pasa en la 1, el aviso a 14 días
 // en la 2, el riego en la 3 y los bioinsumos en la 4 (decisión 42).
 export const QUE_HACE = {
-  titulo: `${MARCA} vigila el estrés toda la campaña`,
+  titulo: `${MARCA} vigila tu cultivo todo el ciclo`,
   // Abarca las cuatro tarjetas: acompaña todo el ciclo (ventana siembra
   // −60 / +150, MODULO_VIGIA §10.2) y la acción es agua o bioinsumo.
   bajada:
-    'Sigue cada ambiente desde antes de la siembra hasta el final del ciclo, y te dice cuándo cuidar el agua y cuándo aplicar el bioinsumo.',
-  // Cuatro tarjetas con foto, primero en la sección. La de los picos de
-  // estrés va primera: es lo principal. Fotos reales de campo (decisión
-  // 49), con sus créditos al pie (FOOTER.creditosFotos).
+    'Sigue cada ambiente desde antes de la siembra hasta el final del ciclo, definiendo la ventana óptima de mitigación.',
+  // Cuatro tarjetas con foto. La de los picos de estrés va primera: es lo
+  // principal. Fotos reales de campo (decisión 49), con sus créditos al pie
+  // (FOOTER.creditosFotos). PENDIENTE: los encargados pidieron cambiar las
+  // cuatro fotos; si cambian, se actualizan los créditos.
   puntos: [
     {
+      // Estrés hídrico (déficit hídrico) y térmico (DPV), por etapa.
       id: 'picos',
-      titulo: 'Detecta picos de estrés',
-      // Hídrico, térmico y combinado: qué pasa en cada uno.
-      texto: 'Falta de agua, aire que seca a la planta o los dos juntos. Te avisa por ambiente, con margen.',
+      titulo: 'Detecta etapas y picos de estrés',
+      texto: 'A través del déficit hídrico y el déficit de presión de vapor.',
       imagen: imgEstres,
       alt: 'Surco de maíz con estrés, con hojas secas y amarillas entre las verdes',
     },
     {
-      // Sin el número de días previos a la siembra: lo que importa es que
-      // acompaña todo el proceso. Suma la alerta de etapa crítica (14 días).
+      // Ventana de siembra −60 / +150 y las etapas críticas.
       id: 'siembra',
-      titulo: 'Desde antes de la siembra',
-      texto: 'Sigue el agua del suelo desde antes de sembrar y te avisa 14 días antes de la etapa crítica.',
+      titulo: 'En todo el ciclo de cultivo',
+      texto: 'Informa la evolución del agua en el suelo desde antes de sembrar hasta el final del ciclo, permitiendo centrarse en las etapas críticas.',
       imagen: imgSiembra,
       alt: 'Soja recién nacida en siembra directa sobre rastrojo de sorgo',
     },
     {
       // Balance por ambiente y la acción "regá" del hídrico y el combinado.
       id: 'agua',
-      titulo: 'Cuida el uso del agua',
-      texto: 'Sabés cuánta agua útil tiene cada ambiente. Si se viene la falta de agua, regás justo cuando hace falta.',
+      titulo: 'Facilita las decisiones de riego',
+      texto: 'Permite conocer el balance hídrico instantáneo, haciendo eficiente la aplicación de agua suplementaria.',
       imagen: imgAgua,
       alt: 'Equipo de riego por pivote sobre un lote de soja',
     },
     {
-      // Las acciones con bioinsumo de las cuatro alertas; dicho en positivo.
+      // Las acciones con bioinsumo de las cuatro alertas, sin productos.
       id: 'bioinsumo',
-      titulo: 'Orientado a bioinsumos',
-      texto: 'Cada aviso trae su bioinsumo: hídrico, antiestrés térmico o preventivo antes de la etapa crítica.',
+      titulo: 'Un bioinsumo para cada estrés',
+      texto: 'Al identificar el tipo y la duración del estrés, permite definir el tipo de mitigador a aplicar.',
       imagen: imgBioinsumos,
       alt: 'Tractor con pulverizadora aplicando sobre un cultivo',
     },
   ],
-  // Otros módulos, debajo de las tarjetas, con enlace a su página (decisión
-  // 46). El carry-over de herbicidas pasa a ser parte de VigIA: sin nombrar
-  // a RindePlus. PENDIENTE: las URL. Con `href: null` el enlace no se muestra.
-  modulos: [
+};
+
+// Otros módulos, al final de la página, después de las preguntas (antes
+// iban debajo de las tarjetas de Lo que hace; decisión 46). El carry-over de
+// herbicidas es parte de Vig iA: sin nombrar a RindePlus. PENDIENTE: las
+// URL. Con `href: null` el enlace no se muestra. Sin título a la vista: el
+// título queda como nombre accesible de la sección.
+export const MODULOS = {
+  titulo: `Más de ${MARCA}`,
+  items: [
     {
       id: 'servicio',
       pregunta: '¿Hacés cultivos de servicio?',
-      texto: 'VigIA también sigue su consumo de agua frente al barbecho y te marca el momento de secado.',
+      texto: `${VIGIA} también sigue su consumo de agua frente al barbecho y te marca el momento de secado.`,
       enlace: { texto: 'Conocé cultivos de servicio', href: null },
     },
     {
@@ -135,19 +154,18 @@ export const QUE_HACE = {
 export const COMO_FUNCIONA = {
   // Sin nombrar los canales: ya los presentan las dos tarjetas de abajo.
   titulo: 'Te avisa a tiempo para actuar',
-  bajada:
-    'VigIA sigue cada ambiente día a día. Cuando se viene el estrés, te avisa con margen para aplicar el bioinsumo o regar.',
+  bajada: `${VIGIA} sigue cada ambiente día a día. Cuando predice estrés, te avisa con margen de tiempo, dando la posibilidad de intervenir: aplicar bioinsumo o regar.`,
   // Los dos canales son el valor principal: van primero y grandes.
   canales: [
     {
       id: 'whatsapp',
       titulo: 'En tu WhatsApp',
-      texto: 'El aviso te llega al celular con la acción sugerida, sin tener que entrar a ningún lado.',
+      texto: 'La alerta es inmediata: el aviso te llega al celular con la acción sugerida.',
     },
     {
       id: 'plataforma',
       titulo: 'En la plataforma',
-      texto: 'El panel del lote, con el balance hídrico y el DPV que explican cada alerta.',
+      texto: 'Se explica la alerta en función del balance hídrico, el DPV y el estado fenológico.',
     },
   ],
   // Subtítulo del bloque de los pasos. Las alertas pasaron a las tarjetas
@@ -176,8 +194,9 @@ export const COMO_FUNCIONA = {
 
 // 5. Frase destacada: una línea por renglón.
 // Palabras resaltadas con los colores de la historia: *verde* (a tiempo) y
-// _rojo_ (tarde).
-export const FRASE = ['Que el bioinsumo llegue', '*antes* que el estrés,', 'no _después del daño._'];
+// _rojo_ (tarde); la frase de las notas de los encargados sólo resalta
+// "antes".
+export const FRASE = ['Protegé tu cultivo.', 'Si el bioinsumo llega *antes* que el estrés,', 'tu cultivo lo agradece.'];
 
 // 6. Impacto: resultados medidos en campo. Los números están en
 // src/data/impactoDatos.js (compartidos con la versión en inglés).
@@ -202,12 +221,12 @@ export const IMPACTO = {
       // Medido contra lotes que no siguieron las alertas o recomendaciones
       // de VigIA (muchos ensayos distintos, decisión 43). Sin "testigo":
       // se dice lo que significa.
-      texto: 'de grano recuperado frente a lotes que no siguieron a VigIA',
+      texto: `de grano recuperado frente a lotes que no siguieron a ${VIGIA}`,
       tabla: {
         titulo: 'Rinde recuperado por cultivo',
         columnas: ['Cultivo', 'Hectáreas', 'kg/ha extra', 'Total'],
         filas: FILAS.grano,
-        nota: 'Diferencia de rinde entre lotes que aplicaron el bioinsumo según las alertas de VigIA y lotes que no siguieron sus alertas o recomendaciones.',
+        nota: `Diferencia de rinde entre lotes que aplicaron el bioinsumo según las alertas de ${VIGIA} y lotes que no siguieron sus alertas o recomendaciones.`,
       },
     },
     {
@@ -260,23 +279,22 @@ export const PREGUNTAS = {
   items: [
     {
       pregunta: '¿Necesito sensores o estaciones en el campo?',
-      respuesta:
-        'No. VigIA toma el clima en las coordenadas de cada lote. Si medís lluvias o agua útil, las cargás y el cálculo se ajusta.',
+      respuesta: `No. ${VIGIA} toma el clima en las coordenadas de cada lote. Si medís lluvias o agua útil, las cargás y el cálculo se ajusta.`,
     },
     {
       pregunta: '¿Qué tengo que cargar yo?',
       // Redacción neutral hasta confirmar quién hace el alta de lotes.
       respuesta:
-        'Al empezar se cargan tus lotes, ambientes y suelo. Después sólo sumás lluvias y riegos cuando pasan.',
+        'Al empezar se cargan tus lotes, ambientes y suelo. Después sólo sumás datos de lluvias y riegos cuando suceden.',
     },
     {
       pregunta: '¿Qué cultivos sigue?',
       respuesta:
-        'Los cultivos de la campaña (en soja, con la fenología ajustada por latitud y grupo de madurez) y cultivos de servicio: centeno, cebada y vicia.',
+        'Soja (con la fenología ajustada por latitud y grupo de madurez) y cultivos de servicio: centeno, cebada y vicia.',
     },
     {
       pregunta: '¿Cómo me llegan las alertas?',
-      respuesta: 'En la plataforma, en el panel de cada lote, y por WhatsApp, sin tener que entrar.',
+      respuesta: 'En la plataforma (en el panel de cada lote) y por WhatsApp, sin necesidad de ingresar al sistema.',
     },
     {
       pregunta: '¿Sirve en secano?',
@@ -388,8 +406,7 @@ export const UI = {
   graficos: {
     conVigia: {
       titulo: 'Agua del suelo · Lote 12',
-      descripcion:
-        'El agua útil del suelo baja día a día. El pronóstico muestra que va a cruzar el umbral del cultivo en 14 días, y VigIA envía la alerta antes.',
+      descripcion: `El agua útil del suelo baja día a día. El pronóstico muestra que va a cruzar el umbral del cultivo en 14 días, y ${VIGIA} envía la alerta antes.`,
       pronostico: 'Pronóstico',
       umbral: 'Umbral del cultivo',
       aguaUtil: 'Agua útil',
@@ -399,7 +416,7 @@ export const UI = {
       alerta: 'Estrés hídrico en 14 días',
     },
     sinVigia: {
-      titulo: 'Agua del suelo · sin VigIA',
+      titulo: `Agua del suelo · sin ${VIGIA}`,
       descripcion:
         'Sin pronóstico ni alertas, el agua útil cruza el umbral del cultivo sin que nadie avise. El estrés se detecta a campo seis días después.',
       umbral: 'Umbral del cultivo',
@@ -411,7 +428,7 @@ export const UI = {
     },
   },
   chat: {
-    label: 'Ejemplo de alerta de VigIA por WhatsApp',
+    label: `Ejemplo de alerta de ${VIGIA} por WhatsApp`,
     estado: 'Alertas de tus lotes',
     escribiendo: 'escribiendo…',
     hoy: 'Hoy',

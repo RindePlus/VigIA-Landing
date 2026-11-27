@@ -496,9 +496,11 @@ html {
        el gráfico centrados, y el carrusel de clientes queda justo debajo
        (aparece al bajar un poco, no de entrada). */
     --alto-pantalla: 100svh;
-    /* Tope de 3.75rem: en pantallas altas y anchas el título llegaba a casi
-       cuatro veces la bajada y se veía desproporcionado. */
-    --fit-hero: clamp(2.5rem, 3.4vh + 1.6rem, 3.75rem);
+    /* Tope de 3.4rem: en pantallas altas y anchas el título llegaba a casi
+       cuatro veces la bajada y se veía desproporcionado. Con el título de las
+       notas de los encargados (decisión 65, más largo) y la columna de texto
+       más ancha, entra en tres renglones de 1366 a 1920 px. */
+    --fit-hero: clamp(2.25rem, 2.6vh + 1.5rem, 3.4rem);
     --fit-display: clamp(2.25rem, 2.6vh + 1.6rem, 3.75rem);
     --fit-lead: clamp(1rem, 0.6vh + 0.75rem, 1.25rem);
     --fit-gap: clamp(var(--space-200), 3.4vh, var(--space-600));

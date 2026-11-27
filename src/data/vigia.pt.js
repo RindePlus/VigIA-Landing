@@ -20,18 +20,20 @@ import imgAgua from '../assets/quehace/agua.webp';
 import imgBioinsumos from '../assets/quehace/bioinsumos-pulverizadora.webp';
 
 // La marca no se traduce (ver TRADUCCION_PT.md, "Marca"). En portugués
-// lleva artículo masculino en la frase: "o VigIA".
-export const MARCA = 'VigIA BioEstrés';
+// lleva artículo masculino en la frase: "o Vig iA". Misma grafía que en
+// español: "Vig iA" con espacio duro entre "Vig" e "iA".
+export const VIGIA = 'Vig\u00A0iA';
+export const MARCA = `${VIGIA} Bioestrés`;
 
 // El equipo atiende en español: la nota lo aclara debajo del botón del
 // cierre y en el botón flotante, como en inglés (TRADUCCION_PT.md).
 export const CTA = {
-  texto: 'Fale com a gente para começar a usar o VigIA',
+  texto: `Fale com a gente para começar a usar o ${VIGIA}`,
   mensajeWhatsApp: `Olá, quero começar a usar o ${MARCA}`,
   nota: 'Estamos na Argentina e nossa equipe responde em espanhol.',
 };
 
-export const WHATSAPP_URL = buildWhatsAppUrl('Olá, quero mais informações sobre o VigIA');
+export const WHATSAPP_URL = buildWhatsAppUrl(`Olá, quero mais informações sobre o ${VIGIA}`);
 
 export const SEO = {
   titulo: `${MARCA} · Alertas de estresse hídrico e térmico`,
@@ -42,26 +44,33 @@ export const SEO = {
 // 1. Hero
 export const HERO = {
   // "Pérdida" se concreta como perda de produtividade, como en inglés.
-  titulo: 'Detecte o estresse antes que ele vire perda de produtividade',
-  bajada: `O ${MARCA} acompanha cada zona de manejo desde antes do plantio e avisa você pelo WhatsApp dias antes de o estresse hídrico e térmico aparecer na lavoura. Para produtores e consultores que decidem com dados.`,
+  titulo: 'Detecte o estresse nas suas lavouras antes que ele vire perda de produtividade',
+  subtitulo: 'Decisões com dados.',
+  // "Cultivos extensivos" → grandes culturas.
+  bajada: `Com o ${MARCA}, você acompanha cada zona de manejo desde antes do plantio e durante todo o ciclo das grandes culturas. Com dados atuais e a previsão do clima, ele emite alertas antes de o estresse hídrico e térmico aparecer na lavoura. Agindo nesses momentos, você evita perdas de produtividade e de qualidade.`,
 };
 
 // 2. El problema
 export const PROBLEMA = {
   titulo: 'Quando a lavoura mostra o estresse, a produtividade já foi perdida',
-  bajada: 'Quando você vê no campo, já está reagindo tarde e o dano está feito.',
+  bajada: 'Se você vê no campo, o dano já está feito.',
   razones: [
-    {
-      id: 'sintoma',
-      titulo: 'O sintoma chega tarde para o bioestimulante',
-      // "La hoja se enrolla": enrolamento das folhas, el síntoma en Brasil.
-      texto: 'Quando as folhas enrolam, a produtividade já está comprometida e o bioestimulante protege pouco.',
-    },
     {
       id: 'pronostico',
       titulo: 'A previsão regional não conhece o seu talhão',
       // "Etapa" → estádio (fenológico), el término agronómico en Brasil.
       texto: 'Não sabe quanta água ainda resta no seu solo nem em que estádio está a sua lavoura.',
+    },
+    {
+      id: 'preventivo',
+      titulo: 'Ser preventivo para ser eficaz',
+      texto: 'Proteger a lavoura com bioestimulantes é prepará-la para atravessar períodos de condições adversas.',
+    },
+    {
+      // "Estado fenológico" → estádio fenológico; "umbral" → limite.
+      id: 'umbral',
+      titulo: 'Você decide qual é o limite de estresse que a sua lavoura suporta',
+      texto: 'Você pode programá-lo de acordo com a necessidade de cada estádio fenológico.',
     },
   ],
 };
@@ -69,51 +78,52 @@ export const PROBLEMA = {
 // 3. Lo que hace VigIA
 export const QUE_HACE = {
   // "Campaña" → safra.
-  titulo: `O ${MARCA} monitora o estresse a safra inteira`,
+  titulo: `O ${MARCA} monitora a sua lavoura o ciclo inteiro`,
   bajada:
-    'Acompanha cada zona de manejo do pré-plantio ao fim do ciclo e diz quando poupar água e quando aplicar o bioestimulante.',
+    'Acompanha cada zona de manejo do pré-plantio ao fim do ciclo, definindo a janela ideal para mitigar o estresse.',
   puntos: [
     {
       id: 'picos',
-      titulo: 'Detecta picos de estresse',
-      // "Aire que seca a la planta": la demanda del aire (DPV), como en el
-      // glosario.
-      texto: 'Falta de água, ar seco puxando água da planta, ou os dois juntos. Alertas por zona de manejo, com antecedência.',
+      titulo: 'Detecta estádios e picos de estresse',
+      texto: 'Por meio do déficit hídrico e do déficit de pressão de vapor.',
       imagen: imgEstres,
       // "Manchones" → reboleiras, como se dice en la lavoura.
       alt: 'Linha de milho estressado, com folhas secas e amareladas entre as verdes',
     },
     {
       id: 'siembra',
-      titulo: 'Desde o pré-plantio',
-      texto: 'Acompanha a água do solo desde antes do plantio e avisa 14 dias antes do estádio crítico.',
+      titulo: 'Em todo o ciclo da cultura',
+      texto: 'Informa a evolução da água no solo desde antes do plantio até o fim do ciclo, permitindo focar nos estádios críticos.',
       imagen: imgSiembra,
       alt: 'Soja recém-emergida em plantio direto sobre palhada de sorgo',
     },
     {
       id: 'agua',
-      titulo: 'Uso mais eficiente da água',
-      texto: 'Você sabe quanta água disponível tem cada zona de manejo. Se a falta de água está chegando, irriga na hora certa.',
+      titulo: 'Facilita as decisões de irrigação',
+      texto: 'Permite conhecer o balanço hídrico em tempo real, tornando eficiente a irrigação suplementar.',
       imagen: imgAgua,
       alt: 'Pivô central irrigando uma lavoura de soja',
     },
     {
       id: 'bioinsumo',
-      titulo: 'Pensado para bioestimulantes',
-      // "Bioinsumo hídrico / antiestrés térmico" → bioestimulante para
-      // estresse hídrico / térmico (glosario).
-      texto: 'Cada alerta vem com o seu bioestimulante: para estresse hídrico, para estresse térmico ou preventivo antes do estádio crítico.',
+      titulo: 'Um bioestimulante para cada estresse',
+      // "Mitigador" → bioestimulante: la acción es genérica (glosario).
+      texto: 'Ao identificar o tipo e a duração do estresse, permite definir o tipo de bioestimulante a aplicar.',
       imagen: imgBioinsumos,
       alt: 'Trator com pulverizador aplicando sobre uma lavoura',
     },
   ],
-  // Otros módulos, debajo de las tarjetas (decisión 46).
-  modulos: [
+};
+
+// Otros módulos, al final de la página (después de las preguntas).
+export const MODULOS = {
+  titulo: `Mais do ${MARCA}`,
+  items: [
     {
       id: 'servicio',
       // "Cultivos de servicio" → plantas de cobertura; "secado" → dessecação.
       pregunta: 'Trabalha com plantas de cobertura?',
-      texto: 'O VigIA também acompanha o consumo de água delas frente ao pousio e indica o momento da dessecação.',
+      texto: `O ${VIGIA} também acompanha o consumo de água delas frente ao pousio e indica o momento da dessecação.`,
       enlace: { texto: 'Saiba mais sobre plantas de cobertura', href: null },
     },
     {
@@ -128,19 +138,18 @@ export const QUE_HACE = {
 // 4. La solución
 export const COMO_FUNCIONA = {
   titulo: 'Alertas a tempo de agir',
-  bajada:
-    'O VigIA acompanha cada zona de manejo, todos os dias. Quando o estresse está chegando, avisa com antecedência para aplicar o bioestimulante ou irrigar.',
+  bajada: `O ${VIGIA} acompanha cada zona de manejo, todos os dias. Quando prevê estresse, avisa com antecedência e dá a possibilidade de intervir: aplicar o bioestimulante ou irrigar.`,
   canales: [
     {
       id: 'whatsapp',
       titulo: 'No seu WhatsApp',
-      texto: 'O alerta chega no celular com a ação sugerida, sem precisar entrar em lugar nenhum.',
+      texto: 'O alerta é imediato: o aviso chega no celular com a ação sugerida.',
     },
     {
       id: 'plataforma',
       titulo: 'Na plataforma',
       // DPV: misma sigla en portugués (déficit de pressão de vapor).
-      texto: 'O painel do talhão, com o balanço hídrico e o DPV que explicam cada alerta.',
+      texto: 'Cada alerta é explicado pelo balanço hídrico, o DPV e o estádio fenológico.',
     },
   ],
   tituloPasos: 'Como funciona',
@@ -162,7 +171,7 @@ export const COMO_FUNCIONA = {
 
 // 5. Frase destacada. Misma lógica de colores: *verde* (a tiempo), _rojo_
 // (tarde).
-export const FRASE = ['Que o bioestimulante chegue', '*antes* do estresse,', 'não _depois do dano._'];
+export const FRASE = ['Proteja a sua lavoura.', 'Se o bioestimulante chega *antes* do estresse,', 'a sua lavoura agradece.'];
 
 // 6. Impacto. Mismos números que en español (impactoDatos.js), con formato
 // de Brasil (20.000).
@@ -181,12 +190,12 @@ export const IMPACTO = {
       unidad: 't',
       // "Grano recuperado": produção que se preservó (no se perdió), como en
       // inglés. "Lotes que no siguieron a VigIA": se dice lo que significa.
-      texto: 'de grãos preservados frente a talhões que não seguiram o VigIA',
+      texto: `de grãos preservados frente a talhões que não seguiram o ${VIGIA}`,
       tabla: {
         titulo: 'Produtividade preservada por cultura',
         columnas: ['Cultura', 'Hectares', 'kg/ha a mais', 'Total'],
         filas: FILAS.grano,
-        nota: 'Diferença de produtividade entre talhões que aplicaram o bioestimulante seguindo os alertas do VigIA e talhões que não seguiram seus alertas ou recomendações.',
+        nota: `Diferença de produtividade entre talhões que aplicaram o bioestimulante seguindo os alertas do ${VIGIA} e talhões que não seguiram seus alertas ou recomendações.`,
       },
     },
     {
@@ -229,24 +238,23 @@ export const PREGUNTAS = {
   items: [
     {
       pregunta: 'Preciso de sensores ou estações no campo?',
-      respuesta:
-        'Não. O VigIA usa os dados de clima nas coordenadas de cada talhão. Se você mede chuva ou água no solo, pode registrar e o cálculo se ajusta.',
+      respuesta: `Não. O ${VIGIA} usa os dados de clima nas coordenadas de cada talhão. Se você mede chuva ou água no solo, pode registrar e o cálculo se ajusta.`,
     },
     {
       pregunta: 'O que eu preciso cadastrar?',
       respuesta:
-        'No início, seus talhões, zonas de manejo e solo são cadastrados. Depois, você só registra chuvas e irrigações quando acontecem.',
+        'No início, seus talhões, zonas de manejo e solo são cadastrados. Depois, você só registra os dados de chuvas e irrigações quando acontecem.',
     },
     {
       pregunta: 'Quais culturas ele acompanha?',
       // Grupo de madurez → grupo de maturidade relativa (GMR); centeno,
       // cebada y vicia → centeio, cevada e ervilhaca.
       respuesta:
-        'As culturas da safra (na soja, com a fenologia ajustada por latitude e grupo de maturidade relativa) e plantas de cobertura: centeio, cevada e ervilhaca.',
+        'Soja (com a fenologia ajustada por latitude e grupo de maturidade relativa) e plantas de cobertura: centeio, cevada e ervilhaca.',
     },
     {
       pregunta: 'Como recebo os alertas?',
-      respuesta: 'Na plataforma, no painel de cada talhão, e pelo WhatsApp, sem precisar entrar.',
+      respuesta: 'Na plataforma (no painel de cada talhão) e pelo WhatsApp, sem precisar entrar no sistema.',
     },
     {
       // Secano → sequeiro.
@@ -344,7 +352,7 @@ export const UI = {
     conVigia: {
       titulo: 'Água no solo · Talhão 12',
       descripcion:
-        'A água disponível no solo cai dia a dia. A previsão mostra que ela vai cruzar o limite da cultura em 14 dias, e o VigIA envia o alerta antes.',
+        `A água disponível no solo cai dia a dia. A previsão mostra que ela vai cruzar o limite da cultura em 14 dias, e o ${VIGIA} envia o alerta antes.`,
       pronostico: 'Previsão',
       umbral: 'Limite da cultura',
       aguaUtil: 'Água disponível',
@@ -355,7 +363,7 @@ export const UI = {
       alerta: 'Estresse hídrico em 14 dias',
     },
     sinVigia: {
-      titulo: 'Água no solo · sem VigIA',
+      titulo: `Água no solo · sem ${VIGIA}`,
       descripcion:
         'Sem previsão nem alertas, a água disponível cruza o limite da cultura sem ninguém avisar. O estresse é percebido no campo seis dias depois.',
       umbral: 'Limite da cultura',
@@ -367,7 +375,7 @@ export const UI = {
     },
   },
   chat: {
-    label: 'Exemplo de alerta do VigIA no WhatsApp',
+    label: `Exemplo de alerta do ${VIGIA} no WhatsApp`,
     estado: 'Alertas dos seus talhões',
     escribiendo: 'digitando…',
     hoy: 'Hoje',

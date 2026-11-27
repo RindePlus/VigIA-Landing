@@ -1,4 +1,4 @@
-# Estructura de la landing de VigIA BioEstrés
+# Estructura de la landing de Vig iA Bioestrés
 
 Plan de contenido de la home. Define qué secciones tiene la página, en qué orden, qué dice cada una y con qué medios. Lo que se afirma sale de [`MODULO_VIGIA.md`](MODULO_VIGIA.md) (sección 10). Lo visual lo resuelven `landing-page-design` (Parte B) y las traducciones de `CLAUDE.md`. La estructura y el copy los cuida la skill `vigia-landing-structure`.
 
@@ -17,8 +17,8 @@ Plan de contenido de la home. Define qué secciones tiene la página, en qué or
 
 - **No mencionar inteligencia artificial.** Ni "IA", ni "modelos", ni "algoritmos inteligentes". "VigIA" es sólo nombre de marca. El respaldo es agronómico: clima, DPV, balance hídrico, fenología y suelo.
 - **Sólo lo que el producto hace.** Sin imágenes satelitales ni índices espectrales, sin estrés biótico (plagas, enfermedades), sin mapas, sin diagnóstico. La tabla de [MODULO_VIGIA §10.4](MODULO_VIGIA.md#104-el-copy-propuesto-punto-por-punto) dice qué se puede decir y cómo.
-- **Marca:** **VigIA BioEstrés** en títulos, SEO y cierre; "VigIA" solo, dentro del texto corrido, cuando ya se nombró.
-- **Herbicidas:** sólo el carry-over de herbicidas, debajo de las tarjetas de Lo que hace VigIA, como parte de VigIA (decisión 46).
+- **Marca:** **Vig iA Bioestrés** en títulos, SEO y cierre; "Vig iA" solo, dentro del texto corrido, cuando ya se nombró (decisión 65). Con espacio entre "Vig" e "iA", como en el logo; en el código es un espacio duro, para que no se parta en dos renglones (`VIGIA` y `MARCA` en `src/data/vigia.js`).
+- **Herbicidas:** sólo el carry-over de herbicidas, en los otros módulos del final de la página, como parte de Vig iA (decisiones 46 y 65).
 - **Acciones genéricas:** "bioinsumo" o "riego", sin productos ni marcas.
 - **Alertas en dos canales:** la plataforma y WhatsApp, presentado como disponible.
 - **Sin números inventados.** Sólo los que salen del motor: 4 días, 14 días, 210 días. Nada de "reducí 30 % la pérdida".
@@ -36,6 +36,8 @@ Plan de contenido de la home. Define qué secciones tiene la página, en qué or
 | Ítems por lista | 3 o 4 |
 | Respuesta de FAQ | 40 palabras |
 
+El hero (título de 15 palabras y bajada de 47) y el título de la razón del umbral pasan el máximo: es el copy de las notas de los encargados (decisión 65), que se respeta tal cual.
+
 ## Mapa de la página
 
 ```
@@ -45,19 +47,20 @@ Header ─ Producto ▾ (Inicio · El problema · Qué vigila · Cómo te avisa)
 │  ┌─ recorrido (.vg-journey: fondo de la página + hilo) ─┐
 ├─ 1. Hero                 #inicio          · punto 1 · gráfico de balance (código); al pie, el carrusel de clientes #clientes
 ├─ 2. El problema          #problema        · punto 2 · gráfico sin aviso → video problema
-├─ 3. Lo que hace VigIA    #que-hace        · punto 3 · cuatro tarjetas con foto + otros módulos
-├─ 4. La solución          #como-funciona   · punto 4 · WhatsApp → video resolución; debajo, "Cómo lo hace"
+├─ 3. Lo que hace VigIA    #que-hace        · punto 3 · cuatro tarjetas con foto
+├─ 4. La solución          #como-funciona   · punto 4 · WhatsApp → video resolución; debajo, "Cómo lo hace" (el hilo termina en su primer punto)
 │  └──────────────────────────────────────────────────────┘
-├─ 5. Frase destacada      #frase           (tres renglones; "antes" se subraya al llegar el hilo)
 ├─ 6. Impacto              #impacto         (cuatro indicadores, tablas de grano y carbono)
 ├─ 7. Sobre nosotros       #nosotros        (personas con foto y logo)
 ├─ 8. Preguntas frecuentes #preguntas       (con el CTA de cierre en la columna del título)
+├─ 9. Otros módulos        #modulos         (cultivos de servicio y carry-over de herbicidas)
+├─ 5. Frase destacada      #frase           (cierra la página, decisión 65; tres renglones; "antes" se subraya al entrar en pantalla)
 └─ Footer                  #contacto
 ```
 
 En pantallas horizontales (escritorio y tablet acostada) sólo el hero ocupa una pantalla (`.vg-pantalla`), y el carrusel de clientes queda justo debajo; las demás secciones miden lo que su contenido. El scroll es el normal del navegador (decisiones 57 y 59, [ADR 0007](../adr/0007-scroll-normal-en-toda-la-home.md) y [ADR 0009](../adr/0009-solo-el-hero-ocupa-una-pantalla.md)).
 
-**Un solo CTA principal en toda la página:** **Contactanos para empezar a usar VigIA**. Abre WhatsApp con el mensaje "Hola, quiero empezar a usar VigIA BioEstrés". Va en el hero y en Preguntas frecuentes, con el mismo texto.
+**Un solo CTA principal en toda la página:** **Contactanos para empezar a usar Vig iA**. Abre WhatsApp con el mensaje "Hola, quiero empezar a usar Vig iA Bioestrés". Va en el hero y en Preguntas frecuentes, con el mismo texto.
 
 ---
 
@@ -66,9 +69,10 @@ En pantallas horizontales (escritorio y tablet acostada) sólo el hero ocupa una
 | Elemento | Contenido |
 |---|---|
 | Etiqueta | Sin etiqueta (decisión 50): "estrés hídrico y térmico" pasa a la bajada |
-| Título (h1) | **Detectá el estrés antes de que se convierta en pérdida** |
-| Bajada | VigIA BioEstrés sigue cada ambiente desde antes de la siembra y te avisa por WhatsApp días antes de que el estrés hídrico y térmico se vea a campo. Para productores y asesores que deciden con datos. (36 palabras: una sobre el máximo, aceptado para no perder el tipo de estrés). |
-| Botón | Sólo **Contactanos para empezar a usar VigIA** (WhatsApp, con flecha), monocromo: negro en tema claro y blanco en oscuro (decisión 33). Va en la columna de texto, **debajo de la bajada** y alineado a la izquierda con el texto (decisión 47). Sin botón secundario (decisión 31). En celular y tablet (una columna) va debajo del gráfico: primero se ve lo que hace y después se pide la acción. |
+| Título (h1) | **Detectá el estrés en tus cultivos antes de que se convierta en pérdida de rendimiento** (decisión 65) |
+| Subtítulo | **Decisiones con datos.** Primera línea de la bajada, con estilo de subtítulo: más grande, en la tinta del título (`HERO.subtitulo`). |
+| Bajada | Con Vig iA Bioestrés realizás un seguimiento de cada ambiente, desde antes de la siembra y durante todo el ciclo de los cultivos extensivos. Con datos actuales y prediciendo el clima futuro, emite alertas antes de que el estrés hídrico y térmico se vea en el campo. Interviniendo en esos momentos, evitás pérdida de rendimiento y calidad. |
+| Botón | Sólo **Contactanos para empezar a usar Vig iA** (WhatsApp, con flecha), monocromo: negro en tema claro y blanco en oscuro (decisión 33). Va en la columna de texto, **debajo de la bajada** y alineado a la izquierda con el texto (decisión 47). Sin botón secundario (decisión 31). En celular y tablet (una columna) va debajo del gráfico: primero se ve lo que hace y después se pide la acción. |
 | Visual | El gráfico termina a la altura del botón. `BalanceChart.astro`, simplificado: sólo la línea de agua útil, el umbral, "Hoy" y la zona de pronóstico (sin chips de datos, lluvia ni "Ejemplo ilustrativo"). La línea se dibuja y, justo antes de tocar el umbral, aparece la notificación, colgada de una línea punteada ámbar que sube desde el punto de **Hoy** (la alerta se envía hoy, cuando el pronóstico ya muestra el cruce; el punto ámbar del cruce es lo que se anticipa), con el logo de WhatsApp grande (el aviso llega por WhatsApp) y el texto **Alerta enviada · Estrés hídrico en 14 días**, y late el punto del cruce. El gráfico muestra 18 días de historia y los 14 del pronóstico (el horizonte del motor): la línea toca el umbral justo al final del pronóstico. En escritorio la notificación va sobre el gráfico (arriba a la derecha); en celular, debajo. Sin video. |
 | Clientes | Al pie del hero, a todo el ancho y sin título a la vista: el carrusel de logos (`#clientes`, decisión 59). "Confían en nosotros" queda como nombre accesible de la región. Queda justo debajo de la primera pantalla: aparece al bajar un poco, no de entrada (decisión 62). El hilo pasa por debajo, como por un túnel: llega al fondo de un semicírculo abierto hacia arriba (∪) antes de la franja y sale de la punta de otro abierto hacia abajo (∩) después. |
 
@@ -79,14 +83,17 @@ Se mantiene de la versión 1.
 | Elemento | Contenido |
 |---|---|
 | Título | **El cultivo muestra el estrés cuando ya perdiste rinde** |
-| Bajada | Para cuando lo ves a campo, reaccionás tarde y el daño ya está hecho. |
+| Bajada | Si lo ves en el campo, el daño ya está hecho. |
 
 **Disposición:** título, bajada y razones van en la columna izquierda; el gráfico, a la derecha, arranca a la altura del título. Sin etiqueta de sección.
 
-**Dos razones**, sin numerar, cada una con un ícono ámbar (el color de este capítulo), separadas sólo por aire, sin línea: planta (el síntoma llega tarde para el bioinsumo) y nube con sol (el pronóstico regional no conoce tu lote). Son dos y no tres por la decisión 15: el síntoma tardío y el bioinsumo que llega tarde son la misma idea.
+**Tres razones** (decisión 65), sin numerar, cada una con un ícono ámbar (el color de este capítulo), separadas sólo por aire, sin línea: nube con sol (el pronóstico regional), escudo (ser preventivo) y controles deslizantes (el umbral que decide el usuario). Sale "El síntoma llega tarde para el bioinsumo". La del umbral habla del producto: tiene respaldo en los ajustes por ambiente y por etapa (MODULO_VIGIA §10.2).
 
-1. **El síntoma llega tarde para el bioinsumo.** Cuando la hoja se enrolla, el rinde ya está comprometido y aplicar el bioinsumo protege poco.
-2. **El pronóstico regional no conoce tu lote.** No sabe cuánta agua le queda a tu suelo ni en qué etapa está tu cultivo.
+1. **El pronóstico regional no conoce tu lote.** No sabe cuánta agua le queda a tu suelo ni en qué etapa está tu cultivo.
+2. **Ser preventivo para ser efectivo.** Proteger al cultivo con bioinsumos es prepararlo para atravesar períodos de condiciones adversas.
+3. **Vos decidís cuál es el umbral de estrés que puede soportar tu cultivo.** Podés programarlo en función del requerimiento de cada estado fenológico.
+
+Los encargados piden una imagen de cultivo más argentina (siembra directa, menor distancia entre surcos). PENDIENTE: el video `problema` se rehace con una referencia así.
 
 **Visual:** `ProblemChart.astro`, simplificado como el del hero (mismas etiquetas grandes, sin lluvia ni "+6 días"): la línea gris cruza el umbral en silencio, el área roja "Rinde perdido" y la línea roja "Lo ves a campo" al final. Como cierre, una alerta **"Se ve a campo 6 días tarde · El bioinsumo ya no llega a tiempo"**, con el ícono en rojo y el borde gris de la tarjeta (sin recuadro de color), cuelga del borde inferior de la tarjeta, debajo de "Lo ves a campo" (en celular, debajo del gráfico). Después, el video `problema`.
 
@@ -96,19 +103,19 @@ Sección nueva (decisión 15). Cuenta qué hace VigIA: acompaña desde antes de 
 
 | Elemento | Contenido |
 |---|---|
-| Título | **VigIA BioEstrés vigila el estrés toda la campaña** |
-| Bajada | Sigue cada ambiente desde antes de la siembra hasta el final del ciclo, y te dice cuándo cuidar el agua y cuándo aplicar el bioinsumo. |
+| Título | **Vig iA Bioestrés vigila tu cultivo todo el ciclo** |
+| Bajada | Sigue cada ambiente desde antes de la siembra hasta el final del ciclo, definiendo la ventana óptima de mitigación. |
 
 **Cuatro tarjetas con foto**, primero en la sección (decisión 38): la foto ocupa toda la tarjeta y el título y el texto corto van abajo, sobre una franja translúcida con desenfoque (decisión 57). La línea entre foto y texto queda a la misma altura en todas; los títulos, centrados en el renglón del más largo, y los textos arrancan a la par. Cuatro columnas en escritorio, dos en tablet, una en celular. Foto, título y texto comparten renglones (subgrid). En escritorio, el alto de la foto sigue al alto de la ventana.
 
 | Tarjeta | Texto | Foto (Wikimedia Commons, decisión 49) |
 |---|---|---|
-| Detecta picos de estrés | Falta de agua, aire que seca a la planta o los dos juntos. Te avisa por ambiente, con margen. | Surco de maíz con estrés, hojas secas entre las verdes (no es de Commons: no lleva crédito al pie) |
-| Desde antes de la siembra | Sigue el agua del suelo desde antes de sembrar y te avisa 14 días antes de la etapa crítica. | Soja en siembra directa sobre rastrojo de sorgo |
-| Cuida el uso del agua | Sabés cuánta agua útil tiene cada ambiente. Si se viene la falta de agua, regás justo cuando hace falta. | Pivote de riego sobre soja |
-| Orientado a bioinsumos | Cada aviso trae su bioinsumo: hídrico, antiestrés térmico o preventivo antes de la etapa crítica. | Tractor con pulverizadora |
+| Detecta etapas y picos de estrés | A través del déficit hídrico y el déficit de presión de vapor. | Surco de maíz con estrés, hojas secas entre las verdes (no es de Commons: no lleva crédito al pie) |
+| En todo el ciclo de cultivo | Informa la evolución del agua en el suelo desde antes de sembrar hasta el final del ciclo, permitiendo centrarse en las etapas críticas. | Soja en siembra directa sobre rastrojo de sorgo |
+| Facilita las decisiones de riego | Permite conocer el balance hídrico instantáneo, haciendo eficiente la aplicación de agua suplementaria. | Pivote de riego sobre soja |
+| Un bioinsumo para cada estrés | Al identificar el tipo y la duración del estrés, permite definir el tipo de mitigador a aplicar. | Tractor con pulverizadora |
 
-"Desde antes de la siembra" va sin número a propósito: el balance arranca 60 días antes de la siembra, pero lo que importa es que acompaña todo el proceso. "Orientado a bioinsumos" se dice en positivo. Las fotos están en `src/assets/quehace/`, con sus créditos en el pie de página (`FOOTER.creditosFotos`).
+Títulos y textos de las notas de los encargados (decisión 65). Las fotos están en `src/assets/quehace/`, con sus créditos en el pie de página (`FOOTER.creditosFotos`). PENDIENTE: los encargados pidieron cambiar las cuatro fotos ("la imagen no es buena"); al cambiarlas se actualizan los créditos.
 
 Las cuatro alertas se reparten entre las tarjetas (decisión 42), sin sumar ítems:
 
@@ -119,12 +126,7 @@ Las cuatro alertas se reparten entre las tarjetas (decisión 42), sin sumar íte
 | Estrés combinado | Tarjeta 1 ("los dos juntos") | Riego en la 3, bioinsumo en la 4 |
 | Etapa crítica | Tarjeta 2 (aviso 14 días antes) | Bioinsumo preventivo en la 4 |
 
-**Debajo de las tarjetas, otros módulos** (decisión 46), al ancho de las tarjetas, en dos columnas y sin línea divisoria, cada una con su enlace "Conocé …" con flecha (el enlace aparece cuando se carga la URL):
-
-| Pregunta | Texto | Enlace |
-|---|---|---|
-| **¿Hacés cultivos de servicio?** | VigIA también sigue su consumo de agua frente al barbecho y te marca el momento de secado. | Conocé cultivos de servicio (URL pendiente) |
-| **¿Aplicaste herbicidas residuales?** | Con el carry-over de herbicidas sabés cuándo es seguro sembrar el cultivo siguiente. | Conocé carry-over de herbicidas (URL pendiente) |
+Los otros módulos (cultivos de servicio y carry-over de herbicidas), que iban debajo de las tarjetas, pasaron al final de la página, después de las preguntas (decisión 65, sección 9).
 
 Las fotos de las tarjetas son el único medio: la sección sigue haciendo de puente entre el problema y la solución.
 
@@ -135,11 +137,11 @@ Es el capítulo "con VigIA" del recorrido. **Lo principal son los dos canales de
 | Elemento | Contenido |
 |---|---|
 | Título | **Te avisa a tiempo para actuar** (sin nombrar los canales: ya los presentan las tarjetas). El ancla es `#como-funciona`, la del menú. |
-| Bajada | VigIA sigue cada ambiente día a día. Cuando se viene el estrés, te avisa con margen para aplicar el bioinsumo o regar. |
+| Bajada | Vig iA sigue cada ambiente día a día. Cuando predice estrés, te avisa con margen de tiempo, dando la posibilidad de intervenir: aplicar bioinsumo o regar. |
 
-**Bloque principal (dos columnas):** a la izquierda, el título, la bajada y los dos canales flotando, sin tarjeta ni línea entre ellos, con íconos **monocromos** (en el color del texto): **En tu WhatsApp** y **En la plataforma**. Mismo formato que las razones de El problema (decisión 48): alineados a la izquierda, a todo el ancho de la columna, ícono arriba y los mismos tamaños de texto. A la derecha, arrancando a la altura del título, un recuadro 4:3 (la proporción del video) que llena `WhatsAppMock.astro`, así no cambia de tamaño al pasar al video. El chat lleva el favicon como foto de perfil. El mensaje es simple: **⚠️ Estrés hídrico en 14 días** · Lote 12 · Ambiente 2 · Planificá riego o bioinsumo. Después, el video `resolucion` y el cierre **✅ Resuelta a tiempo**.
+**Bloque principal (dos columnas):** a la izquierda, el título, la bajada y los dos canales flotando, sin tarjeta ni línea entre ellos, con íconos **monocromos** (en el color del texto): **En tu WhatsApp** (*La alerta es inmediata: el aviso te llega al celular con la acción sugerida.*) y **En la plataforma** (*Se explica la alerta en función del balance hídrico, el DPV y el estado fenológico.*). Mismo formato que las razones de El problema (decisión 48): alineados a la izquierda, a todo el ancho de la columna, ícono arriba y los mismos tamaños de texto. A la derecha, arrancando a la altura del título, un recuadro 4:3 (la proporción del video) que llena `WhatsAppMock.astro`, así no cambia de tamaño al pasar al video. El chat lleva el logo "Vig iA" completo como foto de perfil (con el favicon, sin la "g", se leía "ViA"). El mensaje es simple: **⚠️ Estrés hídrico en 14 días** · Lote 12 · Ambiente 2 · Planificá riego o bioinsumo. Después, el video `resolucion` y el cierre **✅ Resuelta a tiempo**.
 
-- **Cómo lo hace:** debajo de las dos columnas, a todo el ancho, con un subtítulo chico (decisión 57). Línea de tiempo **horizontal y sin números**: un punto verde arriba de cada paso y una línea fina hacia el siguiente, que se dibuja de izquierda a derecha; cada paso aparece cuando la línea llega a él. En celular, vertical. Con movimiento reducido se ve fija.
+- **Cómo lo hace:** debajo de las dos columnas, a todo el ancho, con un subtítulo chico (decisión 57). Línea de tiempo **horizontal y sin números**, propia y distinta del hilo (decisión 65): más fina, en verde bosque (`--vg-forest`; en oscuro, la tinta clara), sobre un riel gris que se ve desde el principio, con un anillo arriba de cada paso. El hilo del recorrido termina en el primer anillo, entrando de costado en curva; cuando llega, la línea de tiempo se completa sola: se rellena el anillo 1 y aparece su paso, la línea se dibuja hasta el 2, y así. Queda completa aunque se vuelva a subir. En celular, vertical. Con movimiento reducido se ve fija.
 
   | Paso | Título | Texto |
   |---|---|---|
@@ -149,18 +151,17 @@ Es el capítulo "con VigIA" del recorrido. **Lo principal son los dos canales de
 
   El paso 1 usa una redacción neutral ("se cargan") hasta confirmar quién hace el alta de lotes (pregunta abierta 1).
 
-Los otros módulos (cultivos de servicio y carry-over de herbicidas) ya no van al pie de esta sección: están debajo de las tarjetas de Lo que hace VigIA (decisión 46).
 
 ## 5. Frase destacada
 
 Sección propia, fuera del recorrido, con tipografía grande (sección B11 de `landing-page-design`).
 
-> **Que el bioinsumo llegue**
-> **antes que el estrés,**
-> **no después del daño.**
+> **Protegé tu cultivo.**
+> **Si el bioinsumo llega antes que el estrés,**
+> **tu cultivo lo agradece.**
 
-- **Palabras resaltadas con los colores de la historia:** "antes" en verde (a tiempo) y "después del daño" en rojo (tarde). En `src/data/vigia.js` se marcan con `*verde*` y `_rojo_`.
-- Tres renglones (decisión 50). El hilo entra por el renglón del medio, justo antes de "antes"; al llegar, "antes" se subraya en verde.
+- **Palabra resaltada con el color de la historia:** "antes" en verde (a tiempo). En `src/data/vigia.js` se marca con `*verde*` (y `_rojo_` para el rojo, hoy sin uso).
+- Tres renglones (decisión 50). Va al final de la página, después de los otros módulos y antes del footer, con el mismo aire arriba y abajo (decisión 65; conserva el número 5 para no renumerar las secciones). El hilo ya no llega a la frase (termina en "Cómo lo hace"): cuando la frase entra en pantalla, "antes" se subraya en verde una vez.
 - Con `prefers-reduced-motion` o sin JS, el texto se ve completo y sin animar.
 - Es texto HTML (un `<p>`, no un heading), legible por lectores de pantalla.
 
@@ -179,7 +180,7 @@ Impacto medible con datos del informe técnico (decisiones 19, 25 y 32): escenar
 |---|---|---|
 | **+20.000 ha** | monitoreadas | — |
 | **96 %** | de efectividad en la respuesta del bioinsumo | — |
-| **+8.680 t** | de grano recuperado frente a lotes que no siguieron a VigIA | Rinde recuperado por cultivo |
+| **+8.680 t** | de grano recuperado frente a lotes que no siguieron a Vig iA | Rinde recuperado por cultivo |
 | **~3.300 t** | de CO₂ extra capturadas en el suelo (sólo el extra del rinde recuperado; suma de los valores por cultivo, el informe da 2.800 a 4.100 t estables) | Carbono extra capturado por cultivo |
 
 **Tablas:** los dos últimos indicadores son botones, marcados sólo con una flechita discreta debajo. La primera vez que la sección entra en pantalla aparece un aviso corto debajo de los dos indicadores que se despliegan, **Tocá un indicador para ver el detalle**, que se va solo a los pocos segundos. Al tocar un indicador se despliega su tabla en un panel centrado debajo de los cuatro, **de a una** (abrir una cierra la otra; el mismo indicador, la cruz o Escape la cierran). El indicador activo no lleva fondo: sólo el número toma su color (grano en verde campo, carbono en tierra) y su flechita de abajo se oculta. Una **flecha** en el borde del panel apunta a él; sale del borde de arriba de la tarjeta, que va del color del dato de punta a punta, y la tarjeta va pegada a los indicadores. Al cambiar de tabla (con una ya abierta), el recuadro queda fijo (la flecha se apoya en su borde y su línea cambia de color con una transición) y adentro sólo se desplaza el contenido, como un carrusel: la tabla que sale se va hacia un lado y la nueva entra desde el otro, sin desvanecerse, junto con la flecha y con la misma curva y duración. El panel se despliega con una animación de alto y opacidad (todo sin animación con movimiento reducido). La tabla abierta se cierra sola cuando la sección queda fuera de la pantalla por 2 s o a más de una pantalla de distancia: quien vuelve encuentra Impacto como al principio, con el título. Salir un momento y volver no la cierra, y el cierre pasa fuera de la vista, sin mover lo que se está mirando. En pantallas horizontales la sección tiene un alto fijo, el que ocupa con la tabla más alta abierta (cerrada, el título y los indicadores quedan centrados en ese alto). Al abrir una tabla el título y la bajada (centrados, del tamaño de los de las otras secciones) se pliegan y los indicadores suben, así indicadores y tabla entran en la pantalla sin que la sección crezca ni se mueva el scroll; al cerrarla vuelve el título. En celular, el panel va de borde a borde, sólo con línea arriba y abajo.
@@ -191,7 +192,7 @@ Impacto medible con datos del informe técnico (decisiones 19, 25 y 32): escenar
 | Trigo | 5.000 | 230 | 1.150 t |
 | **Total** | **20.000** | | **8.680 t** |
 
-Nota: *Diferencia de rinde entre lotes que aplicaron el bioinsumo según las alertas de VigIA y lotes que no siguieron sus alertas o recomendaciones.*
+Nota: *Diferencia de rinde entre lotes que aplicaron el bioinsumo según las alertas de Vig iA y lotes que no siguieron sus alertas o recomendaciones.*
 
 | Carbono (t CO₂) | Fijado | Vuelve al suelo | Queda estable |
 |---|---|---|---|
@@ -210,10 +211,10 @@ Reemplaza a Para quién es (decisión 21).
 
 | Elemento | Contenido |
 |---|---|
-| Título | **Las personas detrás de VigIA BioEstrés** |
+| Título | **Las personas detrás de Vig iA Bioestrés** |
 | Bajada | Un equipo que reúne tecnología agrícola, asesoramiento agronómico y bioinsumos. (Pendiente de revisar con el equipo.) |
 
-Encabezado centrado y tres tarjetas chicas, centradas, de igual ancho: el del contenido más ancho (el logo de Agroconsultor) con el aire justo a los costados (en celular, de a dos por fila y la tercera centrada abajo, más compactas). Las tarjetas son translúcidas (la superficie del tema a medias, con desenfoque). Llevan foto redonda, nombre y, al pie, separado sólo por aire, una línea chica **En representación de** y el logo de la empresa. Cada logo va con su propio alto, calculado para que los tres pesen lo mismo a la vista (misma área, corregida por cuánta tinta tiene cada uno; ver `src/data/equipo.js`): Rinde Plus, de letras macizas, va más chico. Ninguno queda más chico que los logos del carrusel de clientes, que va justo debajo. Cuando se confirmen los cargos, pueden ir en lugar de esa línea (sin inventarlos). Los logos van a color en tema claro y en blanco en oscuro, como en el carrusel. Datos en `src/data/equipo.js`.
+Encabezado centrado y tres tarjetas chicas, centradas, de igual ancho: el del contenido más ancho (el logo de Agroconsultor) con el aire justo a los costados (en celular, de a dos por fila y la tercera centrada abajo, más compactas). Las tarjetas son translúcidas (la superficie del tema a medias, con desenfoque). Llevan foto redonda, nombre y, al pie, separado sólo por aire, una línea chica **En representación de** y el logo de la empresa. Cada logo va con su propio alto, calculado para que los tres pesen lo mismo a la vista (misma área, corregida por cuánta tinta tiene cada uno; ver `src/data/equipo.js`): Rinde Plus, de letras macizas, va más chico. Ninguno queda más chico que los logos del carrusel de clientes, que va justo debajo. Cuando se confirmen los cargos, pueden ir en lugar de esa línea (sin inventarlos). Los logos van a color en tema claro y en blanco en oscuro, como en el carrusel, y cada uno enlaza a la web de su empresa: rindeplus.com, agroconsultor.com.ar y biored.com.ar (decisión 65). El de Agroconsultor va sin el lema "Profesionales de la agricultura", que no se leía. Datos en `src/data/equipo.js`.
 
 | Persona | Empresa | Foto |
 |---|---|---|
@@ -227,15 +228,24 @@ El carrusel de clientes, que iba debajo de las tarjetas, pasó al pie del hero (
 
 Acordeón con `<details>`. Un script chico anima la altura al abrir y cerrar (0,7 s con `--ease-fluid`; la respuesta se funde) para que la pregunta de abajo baje sin salto; sin JS o con movimiento reducido queda el comportamiento nativo. Las mismas preguntas van como datos estructurados `FAQPage` (JSON-LD) para buscadores.
 
-En la columna del título, debajo de él, va el **cierre** (decisión 56): una línea chica que sigue al título (*¿Te quedó alguna duda? Escribinos.*) y el CTA **Contactanos para empezar a usar VigIA**. En pantallas horizontales, Preguntas y el footer llenan juntos la última pantalla.
+En la columna del título, debajo de él, va el **cierre** (decisión 56): una línea chica que sigue al título (*¿Te quedó alguna duda? Escribinos.*) y el CTA **Contactanos para empezar a usar Vig iA**. En pantallas horizontales, Preguntas y el footer llenan juntos la última pantalla.
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Necesito sensores o estaciones en el campo? | No. VigIA toma el clima en las coordenadas de cada lote. Si medís lluvias o agua útil, las cargás y el cálculo se ajusta. |
-| ¿Qué tengo que cargar yo? | Al empezar se cargan tus lotes, ambientes y suelo. Después sólo sumás lluvias y riegos cuando pasan. |
-| ¿Qué cultivos sigue? | Los cultivos de la campaña (en soja, con la fenología ajustada por latitud y grupo de madurez) y cultivos de servicio: centeno, cebada y vicia. |
-| ¿Cómo me llegan las alertas? | En la plataforma, en el panel de cada lote, y por WhatsApp, sin tener que entrar. |
+| ¿Necesito sensores o estaciones en el campo? | No. Vig iA toma el clima en las coordenadas de cada lote. Si medís lluvias o agua útil, las cargás y el cálculo se ajusta. |
+| ¿Qué tengo que cargar yo? | Al empezar se cargan tus lotes, ambientes y suelo. Después sólo sumás datos de lluvias y riegos cuando suceden. |
+| ¿Qué cultivos sigue? | Soja (con la fenología ajustada por latitud y grupo de madurez) y cultivos de servicio: centeno, cebada y vicia. |
+| ¿Cómo me llegan las alertas? | En la plataforma (en el panel de cada lote) y por WhatsApp, sin necesidad de ingresar al sistema. |
 | ¿Sirve en secano? | Sí. En secano te avisa a tiempo para el bioinsumo. Bajo riego, además, te arma un plan mensual con su costo. |
+
+## 9. Otros módulos (`#modulos`)
+
+Al final de la página, después de las preguntas y sobre su misma superficie (decisión 65; antes, debajo de las tarjetas de Lo que hace VigIA, decisión 46). Sin título a la vista (*Más de Vig iA Bioestrés* queda como nombre accesible), al ancho de las tarjetas, en dos columnas, con una línea fina arriba que los separa de las preguntas. Cada uno lleva su enlace "Conocé …" con flecha (aparece cuando se carga la URL). Textos en `MODULOS` (`src/data/vigia.js`).
+
+| Pregunta | Texto | Enlace |
+|---|---|---|
+| **¿Hacés cultivos de servicio?** | Vig iA también sigue su consumo de agua frente al barbecho y te marca el momento de secado. | Conocé cultivos de servicio (URL pendiente) |
+| **¿Aplicaste herbicidas residuales?** | Con el carry-over de herbicidas sabés cuándo es seguro sembrar el cultivo siguiente. | Conocé carry-over de herbicidas (URL pendiente) |
 
 ## Footer (`#contacto`)
 
@@ -255,7 +265,7 @@ Con la estructura de un footer de marca (decisión 37), en verde bosque como Imp
 
 | Campo | Valor |
 |---|---|
-| `<title>` | **VigIA BioEstrés · Alertas de estrés hídrico y térmico** (`SEO.titulo`; en inglés *Water and heat stress alerts*, en portugués *Alertas de estresse hídrico e térmico*). Con sólo la marca no tenía ninguna palabra de búsqueda. |
+| `<title>` | **Vig iA Bioestrés · Alertas de estrés hídrico y térmico** (`SEO.titulo`; en inglés *Water and heat stress alerts*, en portugués *Alertas de estresse hídrico e térmico*). Con sólo la marca no tenía ninguna palabra de búsqueda. |
 | Meta description | Alertas de estrés hídrico y térmico por ambiente, con días de margen para aplicar el bioinsumo o regar. En la plataforma y por WhatsApp. |
 | `og:image` | 1200×630 desde `media-src/imagenes/3.3.jpg` (el lote sano), con el logo. |
 | Datos estructurados | `Organization` (nombre, logo, contacto, dirección), `WebSite` (con los tres idiomas) y `FAQPage` con las preguntas de la sección 8. Sin redes (`sameAs`) hasta que VigIA tenga las suyas. |
@@ -319,7 +329,7 @@ Las secciones 1 a 4 comparten un contenedor (`.vg-journey`) sobre el **fondo pla
 | 4. La solución | Verde campo: el lote se salvó. Punto 4. |
 
 - Los puntos no llevan número ni laten: marcan la etapa y se rellenan cuando el hilo llega. Se anclan a los títulos de cada sección (`data-vg-node`), no a las etiquetas.
-- El hilo no termina en seco: pasa por el final de "Cómo lo hace" (`.vg-detalle`, `data-vg-end`), baja por el costado y dobla para entrar de costado en la frase destacada, a la altura de su renglón del medio, en un punto verde que se rellena cuando el hilo llega. La punta del hilo va al 55 % de la pantalla; el tramo final, de "Cómo lo hace" a la frase, va más rápido, para que el hilo llegue con el punto a dos tercios de la pantalla, antes de que asome Impacto. Así el recorrido del lote termina en la moraleja.
+- El hilo termina en el primer punto de la línea de tiempo de "Cómo lo hace" (`data-vg-end`, decisión 65): baja por el costado y dobla en curva hacia la derecha para entrar de costado en el punto. Ese último tramo no sigue al scroll: cuando la punta pasa el final de la columna de los canales (`data-vg-salto`; en celular, el final del bloque con el WhatsApp), más o menos a mitad de pantalla, el hilo termina solo hasta el punto (900 ms), y si se vuelve a subir se recoge hasta donde marca el scroll. Al llegar, la línea de tiempo (`[data-vg-pasos]`) toma `.is-conectado` y se completa sola, con su propio trazo, para que se lea como otra línea y no como la continuación del hilo. Si el punto queda casi en la vertical del hilo (celular muy angosto), el hilo baja derecho hasta él. La punta del hilo va al 55 % de la pantalla.
 - Con movimiento reducido, el hilo aparece completo y quieto.
 
 **Dibujos de fondo** (a línea, tenues, generados al compilar): un lote sembrado detrás del hero (`FieldRows.astro`); lotes con ambientes que unen El problema con Lo que hace VigIA (`LotesConexion.astro`); pivotes de riego a la derecha, desde el borde entre Lo que hace VigIA y La solución hasta cerca del final de La solución (`Pivotes.astro`). La frase e Impacto van sin dibujo.
@@ -426,6 +436,7 @@ Cómo se pasó de la versión 1 a la versión 2. Queda como registro: varias pie
 | 62 | Clientes fuera de la primera pantalla | El hero vuelve a ocupar la primera pantalla entera, con el texto y el gráfico centrados, y el carrusel de clientes queda justo debajo: aparece al bajar un poco. Con los logos moviéndose a la vista de entrada, la primera pantalla se sentía cargada. Reemplaza el tope de 880 px de alto del hero. Los logos pasan a WebP optimizados ([ADR 0009](../adr/0009-solo-el-hero-ocupa-una-pantalla.md)). |
 | 63 | Legales en los tres idiomas | La política de privacidad y los términos dejan de ser un borrador: se revisan (responsable como operador del sitio, GitHub Pages y sus registros de IP, `sessionStorage`, transferencias internacionales, plazos y leyendas de la Ley 25.326, LGPD, carbono como estimación, sin oferta vinculante, tribunales de Córdoba, prevalece el español) y pasan a inglés y portugués en `/en/` y `/pt/`. El footer los enlaza sin la aclaración de idioma ([ADR 0010](../adr/0010-legales-en-tres-idiomas.md)). |
 | 64 | Sólo la política de privacidad | Salen los términos de la landing (`/terminos` en los tres idiomas): los que importan son los de la plataforma, que se aceptan al ingresar. La política se reescribe con la estructura de la de rindeplus.com (WhatsApp con la bandeja de atención y herramientas automáticas, leyenda de la Resolución AAIP 14/2018, transferencias con consentimiento expreso). El aviso de los resultados pasa a una nota fija bajo los indicadores de Impacto ([ADR 0011](../adr/0011-solo-politica-de-privacidad-en-la-landing.md)). |
+| 65 | Notas de los encargados (2026-11) | Copy nuevo de las notas "Notas Vig iA": hero (título más largo, subtítulo *Decisiones con datos.* como primera línea de la bajada y bajada nueva), El problema con tres razones (sale "El síntoma llega tarde"; entran *Ser preventivo para ser efectivo* y *Vos decidís el umbral*), títulos y textos de las cuatro tarjetas de Lo que hace VigIA, bajada y canales de La solución, frase destacada y cuatro respuestas de las preguntas. La marca pasa a escribirse **Vig iA Bioestrés** (corta, **Vig iA**) en los tres idiomas; el logo sigue diciendo "BioEstrés". Los otros módulos pasan al final de la página, después de las preguntas (reemplaza la ubicación de la decisión 46), y la frase destacada cierra la página, después de ellos ("Esto lo pondría al final"). En el hero, la columna de texto pasa a ser más ancha que el gráfico (1,4 a 1) y el título baja de tamaño, para que entre en tres renglones de 1366 a 1920 px; el gráfico queda centrado en alto respecto del texto. Cuando la punta del hilo pasa el final de los canales de La solución, el último tramo hasta "Cómo lo hace" se dibuja solo. El hilo deja de llegar a la frase: termina en el primer punto de "Cómo lo hace" y desde ahí la línea de tiempo, con trazo propio, se completa sola; la frase subraya "antes" al entrar en pantalla. Los logos de los socios enlazan a sus webs, el de Agroconsultor sin lema, y el avatar del WhatsApp pasa al logo completo. Pendientes: fotos nuevas de las tarjetas y del problema, y un micro video con voz en off de la interfaz. |
 
 ## Preguntas abiertas
 
