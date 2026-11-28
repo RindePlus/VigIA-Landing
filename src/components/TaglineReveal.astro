@@ -1,11 +1,9 @@
 ---
 // Frase destacada (sección B11 de landing-page-design): texto grande y fijo
 // (decisión 49: ya no se ilumina palabra por palabra). Cada palabra va en
-// su span porque el hilo del recorrido mide los renglones para llegar a la
-// frase (JourneyThread.astro): entra por el renglón del medio, justo antes
-// de "antes". Cuando el hilo llega, la sección toma la clase `is-llegada` y
-// "antes" se subraya con el verde del hilo, como si la línea siguiera bajo
-// la palabra.
+// su span. El hilo del recorrido ya no llega hasta acá (termina en "Cómo lo
+// hace"): cuando la frase entra en pantalla, la sección toma la clase
+// `is-llegada` y la palabra resaltada en verde ("antes") se subraya una vez.
 
 interface Props {
   /** Una entrada por renglón. `*texto*` se resalta en verde y `_texto_` en
@@ -46,3 +44,20 @@ const palabras = (linea: string) =>
   </div>
 </section>
 
+<script>
+  // Subrayado de "antes" al entrar en pantalla, una sola vez. Con
+  // movimiento reducido el CSS no anima nada.
+  const frase = document.querySelector<HTMLElement>('[data-vg-tagline]');
+  if (frase && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((e) => e.isIntersecting)) {
+          frase.classList.add('is-llegada');
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -35% 0px' },
+    );
+    io.observe(frase);
+  }
+</script>

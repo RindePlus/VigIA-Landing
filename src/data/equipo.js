@@ -7,7 +7,9 @@ import agroconsultor from '../assets/clientes/agroconsultor.png';
 
 // Personas de la sección "Sobre nosotros" (los textos de la sección están
 // en NOSOTROS, src/data/vigia.js). Cada una con su foto y el logo de su
-// empresa.
+// empresa, que enlaza a la web de la empresa (`web`).
+// El logo de Agroconsultor va sin el lema "Profesionales de la agricultura"
+// (no se leía y hacía ruido): ícono y nombre, centrados en alto.
 // - `foto`: import de src/assets/equipo/, WebP cuadrado de 320 × 320 con la
 //   cara centrada (los originales están en media-src/equipo/). Con `null` se
 //   muestran las iniciales. La de Lucas es de 200 × 200: el original no da
@@ -37,18 +39,18 @@ export const EQUIPO = [
     id: 'marcos-flesia',
     nombre: 'Marcos Flesia',
     foto: fotoMarcos,
-    empresa: { nombre: 'Rinde Plus', logo: rindeplus, logoAlto: 44, web: 'https://rindeplus.com' },
+    empresa: { nombre: 'Rinde Plus', logo: rindeplus, logoAlto: 44, web: 'https://rindeplus.com/' },
   },
   {
     id: 'juan-dallorso',
     nombre: 'Juan Dall’Orso',
     foto: fotoJuan,
-    empresa: { nombre: 'Agroconsultor', logo: agroconsultor, logoAlto: 38 },
+    empresa: { nombre: 'Agroconsultor', logo: agroconsultor, logoAlto: 39, web: 'https://agroconsultor.com.ar/' },
   },
   {
     id: 'lucas-andreoni',
     nombre: 'Lucas Andreoni',
     foto: fotoLucas,
-    empresa: { nombre: 'BioRed', logo: biored, logoAlto: 75 },
+    empresa: { nombre: 'BioRed', logo: biored, logoAlto: 75, web: 'https://www.biored.com.ar/' },
   },
 ];
