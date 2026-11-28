@@ -664,6 +664,20 @@ h3 {
   text-wrap: pretty;
 }
 
+/* En celular, con el hilo dibujado (JourneyThread pone .is-en-hilo y
+   --x-hilo): los puntos y la línea van en el margen, en la vertical del hilo,
+   como los puntos del hilo junto a cada título. El hilo entra derecho al
+   primer punto y los pasos quedan alineados con el subtítulo. */
+@media (max-width: 767.98px) {
+  .vg-pasos.is-en-hilo .vg-paso { padding-left: 0; }
+  .vg-pasos.is-en-hilo .vg-paso__punto { left: calc(var(--x-hilo) - var(--punto) / 2); }
+
+  .vg-pasos.is-en-hilo .vg-paso:not(:last-child)::before,
+  .vg-pasos.is-en-hilo .vg-paso:not(:last-child)::after {
+    left: calc(var(--x-hilo) - var(--grosor) / 2);
+  }
+}
+
 /* Desde tablet, en fila: el punto centrado sobre el título y el texto
    (también centrados) y la línea, del centro de un punto al centro del
    siguiente. Se dibuja de izquierda a derecha. */
