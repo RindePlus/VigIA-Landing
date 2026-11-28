@@ -26,14 +26,14 @@ El español y el portugués se parecen mucho, y eso es la trampa: muchos calcos 
 | Tono | Frases cortas, beneficio primero. *A gente* sólo en el CTA y el cierre (*Fale com a gente*), que es la fórmula estándar. | Suena conversacional sin perder seriedad. |
 | Mayúsculas | Sólo la primera palabra y nombres propios en títulos. | Misma regla que el español. |
 | Puntuación | Sin exclamaciones. Sin guiones largos dentro de las frases. | Igual que el español. |
-| Artículo de la marca | **O VigIA** en el medio de la frase (*O VigIA acompanha…*, *talhões que não seguiram o VigIA*). | En portugués las marcas llevan artículo; sin él la frase suena a traducción. Masculino, como *o sistema*. |
+| Artículo de la marca | **O Vig iA** en el medio de la frase (*O Vig iA acompanha…*, *talhões que não seguiram o Vig iA*). | En portugués las marcas llevan artículo; sin él la frase suena a traducción. Masculino, como *o sistema*. |
 
 ## 3. Lo que no se traduce
 
 | Elemento | Regla | Por qué |
 |---|---|---|
-| **VigIA BioEstrés** | Va tal cual, con tilde. | Es la marca (logo). |
-| **VigIA** | Tal cual. No se explica el juego "IA". | La regla del producto es no hablar de inteligencia artificial, tampoco en portugués. |
+| **Vig iA Bioestrés** | Va tal cual, con tilde y con espacio entre "Vig" e "iA" (decisión 65 de `ESTRUCTURA_LANDING.md`). | Es la marca (logo). |
+| **Vig iA** | Tal cual, con espacio (constante `VIGIA`). No se explica el juego "IA". | La regla del producto es no hablar de inteligencia artificial, tampoco en portugués. |
 | Rinde Plus, clientes y personas | Tal cual (*a Rinde Plus*, femenino, como *a empresa*). | Nombres propios. |
 | WhatsApp | Tal cual. | Marca. |
 | Afirmaciones del producto | Las mismas prohibiciones que en español: nada de *IA*, *inteligência artificial*, *satélite*, *NDVI*, *drones*, *pragas*, *doenças*, *mapas de prescrição*, marcas de insumos. | El contenido en portugués no puede prometer lo que el producto no hace. |

@@ -31,8 +31,8 @@ Si una frase literal se entiende pero suena rara ("the crop shows the stress whe
 
 | Elemento | Regla | Por qué |
 |---|---|---|
-| **VigIA BioEstrés** | Va tal cual, con tilde. | Es la marca (logo). Traducirla ("BioStress") crearía otra marca. |
-| **VigIA** | Tal cual. No se explica el juego "IA". | La regla del producto es no hablar de inteligencia artificial, tampoco en inglés. |
+| **Vig iA Bioestrés** | Va tal cual, con tilde y con espacio entre "Vig" e "iA" (decisión 65 de `ESTRUCTURA_LANDING.md`). | Es la marca (logo). Traducirla ("BioStress") crearía otra marca. |
+| **Vig iA** | Tal cual, con espacio (constante `VIGIA`). No se explica el juego "IA". | La regla del producto es no hablar de inteligencia artificial, tampoco en inglés. |
 | Rinde Plus, nombres de clientes y personas | Tal cual. | Nombres propios. |
 | WhatsApp | Tal cual. | Marca. |
 | Afirmaciones del producto | Las mismas prohibiciones que en español: nada de *AI*, *machine learning*, *satellite*, *NDVI*, *drones*, plagas, enfermedades (*pest*, *disease*), *prescription maps*, marcas de insumos. | El contenido en inglés no puede prometer lo que el producto no hace. |

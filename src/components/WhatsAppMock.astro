@@ -1,5 +1,5 @@
 ---
-// Chat de WhatsApp con un aviso de VigIA. HTML + CSS (sin imagen) para que
+// Chat de WhatsApp con un aviso de Vig iA. HTML + CSS (sin imagen) para que
 // siga al tema claro/oscuro con los colores de la app (tokens `--vg-wa-*`).
 // Es ilustrativo: los datos salen de COMO_FUNCIONA.mensaje y UI.chat
 // (src/data/vigia.js o vigia.en.js, según el idioma de la página).
@@ -19,9 +19,16 @@ import {
   PiSmiley,
   PiVideoCamera,
 } from 'react-icons/pi';
+import { getImage } from 'astro:assets';
 import { contenido, idiomaDe } from '../i18n/idiomas';
+import logoVigia from '../assets/vigia-logo-light.png';
 
-const { COMO_FUNCIONA, UI } = contenido(idiomaDe(Astro.currentLocale));
+const { COMO_FUNCIONA, UI, VIGIA } = contenido(idiomaDe(Astro.currentLocale));
+// Foto de perfil: el logo "Vig iA" completo sobre la placa clara. El favicon
+// (sólo la "V" y el "iA") se leía "ViA" a este tamaño. WebP al doble del
+// ancho en que se muestra.
+const avatar = await getImage({ src: logoVigia, width: 72, format: 'webp', quality: 80 });
+const avatarAlto = Math.round((36 * logoVigia.height) / logoVigia.width);
 const { lote, alerta, accion, hora, resuelta } = COMO_FUNCIONA.mensaje;
 ---
 
@@ -29,9 +36,9 @@ const { lote, alerta, accion, hora, resuelta } = COMO_FUNCIONA.mensaje;
   <div class="vg-phone__screen">
     <div class="vg-phone__bar" aria-hidden="true">
       <PiArrowLeft className="vg-phone__back" />
-      <span class="vg-phone__avatar"><img src="/favicon.svg" alt="" width="40" height="40" /></span>
+      <span class="vg-phone__avatar"><img src={avatar.src} alt="" width="36" height={avatarAlto} /></span>
       <span class="vg-phone__contact">
-        <strong>VigIA</strong>
+        <strong>{VIGIA}</strong>
         <small class="vg-phone__status">
           <span class="vg-phone__status-idle">{UI.chat.estado}</span>
           <span class="vg-phone__status-typing">{UI.chat.escribiendo}</span>

@@ -24,8 +24,9 @@ import TaglineReveal from '../components/TaglineReveal.astro';
 import TrustedCompanies from '../components/TrustedCompanies.jsx';
 import {
   PiWhatsappLogo,
-  PiPlant,
   PiCloudSun,
+  PiShieldCheck,
+  PiSlidersHorizontal,
   PiMonitor,
   PiCaretDown,
   PiArrowRight,
@@ -70,13 +71,14 @@ const {
   NOSOTROS,
   CLIENTES,
   PREGUNTAS,
+  MODULOS,
   UI,
 } = contenido(lang);
 // Videos con el rótulo de capítulo en el idioma de la página.
 const videoProblema = { ...VIDEOS.problema, rotulo: UI.videos.problema };
 const videoResolucion = { ...VIDEOS.resolucion, rotulo: UI.videos.resolucion };
 
-const ICONOS_RAZONES = { sintoma: PiPlant, pronostico: PiCloudSun };
+const ICONOS_RAZONES = { pronostico: PiCloudSun, preventivo: PiShieldCheck, umbral: PiSlidersHorizontal };
 const ICONOS_CANALES = { plataforma: PiMonitor, whatsapp: PiWhatsappLogo };
 // Escalonado de las apariciones al hacer scroll ([data-reveal], global.css).
 // Sólo aparecen los grupos de contenido; títulos, bajadas y el hero están
@@ -140,6 +142,8 @@ const jsonLd = {
     <div class="vg-wrap vg-hero__grid">
       <div class="vg-hero__copy">
         <h1 class="vg-hero__title" data-vg-node="1">{HERO.titulo}</h1>
+        <!-- Primera línea de la bajada, con estilo de subtítulo. -->
+        <p class="vg-hero__lema">{HERO.subtitulo}</p>
         <p class="vg-hero__subtitle">{HERO.bajada}</p>
         <!-- CTA en la columna de texto, debajo de la bajada (decisión 47). -->
         <div class="vg-hero__ctas">
@@ -240,26 +244,6 @@ const jsonLd = {
           ))
         }
       </ul>
-
-      <!-- Otros módulos, con enlace a su página: debajo de las tarjetas,
-           en dos columnas. -->
-      <ul class="vg-modulos">
-        {
-          QUE_HACE.modulos.map((m, i) => (
-            <li class="vg-modulo" data-reveal style={delay(i)}>
-              <p>
-                <strong>{m.pregunta}</strong> {m.texto}
-              </p>
-              {m.enlace.href && (
-                <a class="vg-modulo__link" href={m.enlace.href} target="_blank" rel="noopener noreferrer">
-                  {m.enlace.texto}
-                  <PiArrowRight aria-hidden="true" />
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
@@ -270,7 +254,9 @@ const jsonLd = {
     <div class="vg-wrap">
       <!-- Título, bajada y canales a la izquierda; el WhatsApp con el video a
            la derecha, terminando a la altura de la tarjeta de la plataforma. -->
-      <div class="vg-avisos">
+      <!-- data-vg-salto: pasado su final, el hilo termina solo hasta el
+           primer paso (JourneyThread). -->
+      <div class="vg-avisos" data-vg-salto>
         <div class="vg-avisos__texto">
           <h2 class="vg-section__title" data-vg-node="4">{COMO_FUNCIONA.titulo}</h2>
           <p class="vg-section__lead">{COMO_FUNCIONA.bajada}</p>
@@ -300,18 +286,21 @@ const jsonLd = {
       </div>
 
       <!-- Cómo lo hace: debajo de las dos columnas, tres pasos en fila (en
-           celular, uno debajo del otro) unidos por una línea. Es el ancla
-           final del hilo (data-vg-end): no lleva data-reveal. -->
-      <div class="vg-detalle" data-vg-end>
+           celular, uno debajo del otro) unidos por una línea de tiempo propia.
+           El hilo del recorrido termina en el primer punto (data-vg-end) y,
+           cuando llega, la línea de tiempo se completa sola (JourneyThread
+           pone .is-conectado). Sin data-reveal: el punto es ancla del hilo. -->
+      <div class="vg-detalle">
         <h3 class="vg-detalle__label">{COMO_FUNCIONA.tituloPasos}</h3>
         <!-- Línea de tiempo: un punto por paso, centrado sobre su texto
              desde tablet. Se despliega en cadena: punto y texto del paso 1,
              la línea hasta el 2, punto y texto del 2, y así (estilos en
              sections.css, .vg-pasos). -->
-        <ol class="vg-pasos" data-reveal>
+        <ol class="vg-pasos" data-vg-pasos>
           {
             COMO_FUNCIONA.pasos.map((p, i) => (
               <li class="vg-paso" style={`--i: ${i}`}>
+                <span class="vg-paso__punto" aria-hidden="true" data-vg-end={i === 0 ? '' : undefined} />
                 <p class="vg-paso__titulo">{p.titulo}</p>
                 <p class="vg-paso__texto">{p.texto}</p>
               </li>
@@ -323,9 +312,6 @@ const jsonLd = {
   </section>
 
   </div>
-
-  <!-- 5. Frase destacada -->
-  <TaglineReveal lineas={FRASE} />
 
   <!-- 6. Impacto: cuatro indicadores grandes con una línea corta debajo.
        Los dos últimos son botones que abren su tabla en un panel centrado
@@ -624,7 +610,7 @@ const jsonLd = {
               <h3>{p.nombre}</h3>
               <div class="vg-persona__empresa">
                 <p class="vg-persona__rol">{NOSOTROS.representa}</p>
-                {/* Con web propia (Rinde Plus), el logo enlaza a ella. */}
+                {/* Con web propia, el logo enlaza a ella. */}
                 {(() => {
                   const logoEmpresa = (
                     <img
@@ -682,6 +668,36 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- 10. Otros módulos (cultivos de servicio y carry-over de herbicidas),
+       al final de la página, después de las preguntas: dos columnas, cada
+       una con su enlace alineado abajo. Sin título a la vista: el título es
+       el nombre accesible de la sección. -->
+  <section class="vg-section vg-section--compact vg-otros" id="modulos" aria-label={MODULOS.titulo}>
+    <div class="vg-wrap">
+      <ul class="vg-modulos">
+        {
+          MODULOS.items.map((m, i) => (
+            <li class="vg-modulo" data-reveal style={delay(i)}>
+              <p>
+                <strong>{m.pregunta}</strong> {m.texto}
+              </p>
+              {m.enlace.href && (
+                <a class="vg-modulo__link" href={m.enlace.href} target="_blank" rel="noopener noreferrer">
+                  {m.enlace.texto}
+                  <PiArrowRight aria-hidden="true" />
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. Frase destacada: cierra la página, después de los otros módulos y
+       antes del footer (decisión 65). -->
+  <TaglineReveal lineas={FRASE} />
 
   <!-- Acordeón de preguntas: <details> abre y cierra de golpe, así que la
        altura se anima con la Web Animations API, con la curva y duración de
