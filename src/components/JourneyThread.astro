@@ -8,7 +8,9 @@
 //   verde campo (VigIA vigila) → ámbar y rojo (el lote sin aviso) → verde
 //   agua (lo que hace VigIA) → verde campo (el lote se salva). Los puntos no llevan número (decisión 49).
 // - Al final no corta en seco: baja por el costado y dobla hacia la derecha
-//   para entrar de costado en el primer punto de los pasos. Ese último tramo
+//   para entrar de costado en el primer punto de los pasos (en celular, los
+//   puntos de los pasos se corren a la vertical del hilo y el hilo baja
+//   derecho hasta el primero). Ese último tramo
 //   no sigue al scroll: cuando la punta pasa el final del bloque marcado con
 //   `data-vg-salto` (los canales de "Te avisa a tiempo", más o menos a mitad
 //   de pantalla) o cuando el primer paso ya está a la vista, el hilo termina
@@ -98,6 +100,8 @@
     // Línea de tiempo de los pasos: espera al hilo (sin JS se ve completa).
     const pasos = journey.querySelector<HTMLElement>('[data-vg-pasos]');
     pasos?.classList.add('is-esperando');
+    // Mismo corte que sections.css: desde tablet los pasos van en fila.
+    const pasosEnFila = window.matchMedia('(min-width: 768px)');
 
     const setStop = (name: string, offset: number) => {
       grad.querySelector(`[data-stop="${name}"]`)?.setAttribute('offset', String(Math.min(1, Math.max(0, offset))));
@@ -118,9 +122,18 @@
       const amp = W > 960 ? 16 : 6;
       const ultimo = nodes[nodes.length - 1];
 
+      // En celular los pasos van en columna: sus puntos se corren al margen,
+      // a la vertical del hilo (--x-hilo, .is-en-hilo en sections.css), y el
+      // hilo baja derecho hasta el primero, sin quiebre al lado del título.
+      if (pasos) {
+        const enHilo = !pasosEnFila.matches;
+        pasos.classList.toggle('is-en-hilo', enHilo);
+        if (enHilo) pasos.style.setProperty('--x-hilo', `${x - (pasos.getBoundingClientRect().left - jr.left)}px`);
+      }
+
       // Llegada al primer punto de los pasos: de costado, por su borde
-      // izquierdo. Si el punto queda casi en la vertical del hilo (celular
-      // angosto), el hilo baja derecho hasta su borde de arriba.
+      // izquierdo. Si el punto queda casi en la vertical del hilo (celular),
+      // el hilo llega a su borde de arriba.
       let fin = { x, y: H - 40 };
       let deCostado = false;
       if (end) {
@@ -149,9 +162,16 @@
         d += ` L${x} ${fin.y - curva}`;
         d += ` C${x} ${fin.y} ${x + Math.min(dx, curva) * 0.45} ${fin.y} ${x + Math.min(dx, curva)} ${fin.y}`;
         d += ` L${fin.x} ${fin.y}`;
-      } else {
+      } else if (Math.abs(fin.x - x) < 2) {
         d += ` L${x} ${fin.y}`;
-        if (fin.x !== x) d += ` L${fin.x} ${fin.y}`;
+      } else {
+        // Por si el punto queda apenas corrido del hilo: en vez de un quiebre en
+        // ángulo recto, una S suave que sale y llega en vertical, así el hilo
+        // sigue de corrido en la línea de tiempo. Se corre tarde (el primer
+        // control va abajo de todo) para no rozar el título "Cómo lo hace".
+        const alto = Math.max(0, Math.min(64, fin.y - ultimo.y));
+        d += ` L${x} ${fin.y - alto}`;
+        d += ` C${x} ${fin.y} ${fin.x} ${fin.y - alto / 2} ${fin.x} ${fin.y}`;
       }
 
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
